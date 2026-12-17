@@ -21,11 +21,12 @@ function Ornament({ className, style }: { className: string; style?: CSSProperti
 }
 
 /**
- * About us — right after the hero, on pure white, drawn like an architect's plotting sheet.
- * A faint gold colony site plan (numbered plots, roads, park, club house and a villa floor
- * plan) sits behind the centred story; villa elevations with plot dimensions stand in the
- * bottom corners. All artwork is original (AboutArt.tsx, AboutBlueprint.tsx). Elements fade
- * up once when the section scrolls into view (styles in about-band.css; off for reduced motion).
+ * Home hero (first section under the header), on pure white, drawn like an architect's
+ * plotting sheet. A faint gold colony site plan (numbered plots, roads, park, club house and a
+ * villa floor plan) sits behind the centred story; villa elevations with plot dimensions stand
+ * in the bottom corners. Fills the first screen. All artwork is original (AboutArt.tsx,
+ * AboutBlueprint.tsx). Elements fade up once on load (styles in about-band.css; off for
+ * reduced motion).
  */
 export function AboutBand() {
   const a = site.home.about;
@@ -52,31 +53,24 @@ export function AboutBand() {
   }, []);
 
   return (
-    <section ref={ref} id="about" aria-labelledby="about-title" data-section="about" className="ab">
+    <section ref={ref} id="about" aria-labelledby="hero-title" data-section="hero" className="ab">
       <SitePlanArt />
 
       <VillasArt side="left" />
       <VillasArt side="right" />
 
       <div className="ab__content">
-        <p className="ab__label ab-anim" style={at(0)}>
-          <span aria-hidden="true" className="ab__label-line" />
-          <span aria-hidden="true" className="ab__label-dia" />
-          {a.eyebrow}
-          <span aria-hidden="true" className="ab__label-dia" />
-          <span aria-hidden="true" className="ab__label-line ab__label-line--out" />
-        </p>
-        <h2 id="about-title" className="ab__title ab-anim" style={at(1)}>
+        <h1 id="hero-title" className="ab__title ab-anim" style={at(0)}>
           {a.title}
-        </h2>
-        <p className="ab__subline ab-anim" style={at(2)}>
+        </h1>
+        <p className="ab__subline ab-anim" style={at(1)}>
           {a.sublineA} <em>{a.sublineB}</em>
         </p>
-        <Ornament className="ab__ornament ab-anim" style={at(3)} />
-        <p className="ab__body ab-anim" style={at(4)}>
+        <Ornament className="ab__ornament ab-anim" style={at(2)} />
+        <p className="ab__body ab-anim" style={at(3)}>
           {a.body}
         </p>
-        <Link to="/about-us" className="ab__story ab-anim" style={at(5)}>
+        <Link to="/about-us" className="ab__story ab-anim" style={at(4)}>
           {a.story}
           <ArrowRight aria-hidden="true" className="ab__story-arrow" strokeWidth={2} />
         </Link>

@@ -108,7 +108,6 @@ const en = {
       'Building trust since 2021',
     ],
     about: {
-      eyebrow: 'About us',
       title: 'Sharda Developers',
       sublineA: 'Built on trust.',
       sublineB: 'True to our word.',
