@@ -2,7 +2,7 @@ import { useEffect, useRef, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { site } from '../../content/site';
-import { ArchArt, KeystoneArt, LanternArt, TowersArt } from './AboutArt';
+import { SitePlanArt, VillasArt } from './AboutArt';
 
 /** Stagger index → animation delay (0.08s apart). */
 const at = (i: number) => ({ '--ab-d': `${i * 0.08}s` }) as CSSProperties;
@@ -21,11 +21,11 @@ function Ornament({ className, style }: { className: string; style?: CSSProperti
 }
 
 /**
- * About us — right after the hero, on pure white. A detailed gold gate (triple-line arch with
- * stonework ticks and beads, a flourished keystone, two fluted pillars with two-tier caps and
- * lanterns) frames the centred story; detailed gold towers and trees stand in the bottom corners.
- * All artwork is original (AboutArt.tsx). Elements fade up once when the section scrolls into
- * view (styles in about-band.css; off for reduced motion).
+ * About us — right after the hero, on pure white, drawn like an architect's plotting sheet.
+ * A faint gold colony site plan (numbered plots, roads, park, club house and a villa floor
+ * plan) sits behind the centred story; villa elevations with plot dimensions stand in the
+ * bottom corners. All artwork is original (AboutArt.tsx, AboutBlueprint.tsx). Elements fade
+ * up once when the section scrolls into view (styles in about-band.css; off for reduced motion).
  */
 export function AboutBand() {
   const a = site.home.about;
@@ -53,25 +53,10 @@ export function AboutBand() {
 
   return (
     <section ref={ref} id="about" aria-labelledby="about-title" data-section="about" className="ab">
-      <div aria-hidden="true" className="ab__gate">
-        <ArchArt />
-        <KeystoneArt />
-        {(['left', 'right'] as const).map((side) => (
-          <span key={side} className={`ab__pillar ab__pillar--${side}`}>
-            <LanternArt />
-            <span className="ab__capital">
-              <span className="ab__capital-top" />
-              <span className="ab__capital-mid">
-                <span className="ab__medallion" />
-              </span>
-            </span>
-            <span className="ab__shaft" />
-          </span>
-        ))}
-      </div>
+      <SitePlanArt />
 
-      <TowersArt side="left" />
-      <TowersArt side="right" />
+      <VillasArt side="left" />
+      <VillasArt side="right" />
 
       <div className="ab__content">
         <p className="ab__label ab-anim" style={at(0)}>

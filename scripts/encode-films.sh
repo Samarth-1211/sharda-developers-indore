@@ -28,3 +28,16 @@ connectivity|Sharda paradise insta posoting video .mp4|16|15|0
 life|Shrada paradise 333.mp4|8.5|6.5|0
 LIST
 ls -la "$OUT"
+
+# Home hero film (16:9, muted loop): "SHARDA PARADISE INDORE", from the client's YouTube channel
+# (H59Mz6sgFeI). 480p for phones, 720p for wider screens. Poster: public/assets/hero-film-poster.jpg.
+HERO="media-src/Sharda Paradise hero film (YouTube H59Mz6sgFeI).mp4"
+if [ -f "$HERO" ]; then
+  echo "== hero"
+  ffmpeg -nostdin -v error -y -i "$HERO" -an -vf "scale=1280:720:flags=lanczos,fps=30" \
+    -c:v libx264 -preset slow -crf 30 -maxrate 1300k -bufsize 2600k -profile:v high -pix_fmt yuv420p \
+    -movflags +faststart "$OUT/hero-720.mp4"
+  ffmpeg -nostdin -v error -y -i "$HERO" -an -vf "scale=854:480:flags=lanczos,fps=30" \
+    -c:v libx264 -preset slow -crf 30 -maxrate 650k -bufsize 1300k -profile:v high -pix_fmt yuv420p \
+    -movflags +faststart "$OUT/hero-480.mp4"
+fi

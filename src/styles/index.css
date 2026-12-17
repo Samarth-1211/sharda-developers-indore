@@ -146,17 +146,6 @@
   .gold-rule {
     background-image: linear-gradient(90deg, transparent, theme('colors.gold.400'), transparent);
   }
-  /* YouTube player filling its box like object-fit: cover (box has container-type: size). */
-  .hero-video-frame {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: max(100cqw, 177.78cqh);
-    height: max(100cqh, 56.25cqw);
-    border: 0;
-    pointer-events: none;
-    transform: translate(-50%, -50%);
-  }
   /* Soft warm glow used behind hero copy. */
   .gold-glow {
     background: radial-gradient(

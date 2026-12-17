@@ -150,6 +150,14 @@
     --pl-head: 81px;
   }
 }
+/* Phones/tablets: no pinning. The hero scrolls away like any section, so the page clearly
+   moves from the first swipe (the full-screen pinned hero read as "the page won't scroll"). */
+@media (max-width: 1023px) {
+  .pl-hero {
+    position: relative;
+    top: auto;
+  }
+}
 .pl-hero__bg,
 .pl-hero__bg img {
   position: absolute;

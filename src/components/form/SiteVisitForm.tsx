@@ -10,6 +10,7 @@ import { projects } from '../../content/projects';
 import { track } from '../../lib/analytics';
 import { submitLead, type ProjectChoice } from '../../lib/lead';
 import { cx } from '../../lib/cx';
+import { Img } from '../ui/Img';
 
 const e = site.form.errors;
 
@@ -142,9 +143,25 @@ export function SiteVisitForm({
       aria-label={bare ? (brochure ? f.brochureTitle : f.title) : undefined}
       className={cx(
         'text-ink-600',
-        !bare && 'rounded-[24px] border border-gold-400/50 bg-white p-6 shadow-gold sm:p-8',
+        !bare &&
+          'relative isolate overflow-hidden rounded-[24px] border border-gold-400/50 bg-white p-6 shadow-gold sm:p-8',
       )}
     >
+      {!bare && (
+        // Very soft, blurred Sharda Paradise gate behind the top of the card, fading to white.
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-60 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_10%,transparent_100%)]"
+        >
+          <Img
+            name="p-gate-dusk"
+            alt=""
+            sizes="480px"
+            className="h-full w-full scale-125 object-cover opacity-40 blur-[6px]"
+          />
+          <span className="absolute inset-0 bg-gradient-to-b from-white/30 to-white" />
+        </div>
+      )}
       {!bare && (
         <h3
           id={id('title')}

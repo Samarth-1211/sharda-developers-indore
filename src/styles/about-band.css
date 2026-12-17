@@ -1,8 +1,8 @@
 /*
- * Home "About us" section (AboutBand.tsx + AboutArt.tsx), right after the hero.
- * Pure white background. A detailed gold gate (triple-line arch, stonework ticks, beads,
- * flourished keystone, fluted pillars with two-tier caps and lanterns) frames the centred
- * story; detailed gold towers and trees stand in the bottom corners. Desktop reference: 1440px.
+ * Home "About us" section (AboutBand.tsx + AboutArt.tsx + AboutBlueprint.tsx), right after
+ * the hero. Pure white, drawn like an architect's plotting sheet: a faint gold colony site
+ * plan behind the centred story, and villa elevations with plot dimensions in the bottom
+ * corners. Desktop reference: 1440px.
  */
 .ab {
   --ab-gold-text: #8a6516;
@@ -13,194 +13,123 @@
   --ab-win: #e2c987;
   --ab-body: #3a3326;
   --ab-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  /* gate geometry */
-  --ab-gate-x: 15.3%;
-  --ab-gate-top: 96px;
-  --ab-arch-h: 175px;
-  --ab-pillar-w: 56px;
+  /* width of each bottom corner the villas stand in */
+  --ab-corner: 15.3%;
+  --ab-plan-ink: #d6bf86;
 
   position: relative;
   isolation: isolate;
   overflow: hidden;
   min-height: 820px;
-  padding: 182px 20px 150px;
+  padding: 166px 20px 166px;
   background: #fff;
   font-family: 'Inter', system-ui, sans-serif;
 }
 
-/* ---------------------------------------------------------------- Gate art */
-.ab__gate {
-  position: absolute;
-  inset: var(--ab-gate-top) var(--ab-gate-x) 0;
-  z-index: 0;
-  pointer-events: none;
-}
-.ab__arch {
-  position: absolute;
-  inset: 0 0 auto;
-  width: 100%;
-  height: var(--ab-arch-h);
-  overflow: visible;
-}
-.ab__arch path,
-.ab__arch line {
-  fill: none;
-  vector-effect: non-scaling-stroke;
-  stroke-linecap: round;
-}
-.ab-arch-outer {
-  stroke: url(#ab-arch-grad);
-  stroke-width: 2.6;
-}
-.ab-arch-band {
-  stroke: url(#ab-arch-grad);
-  stroke-width: 1.2;
-}
-.ab-arch-ticks line {
-  stroke: var(--ab-gold);
-  stroke-width: 1;
-  opacity: 0.75;
-}
-.ab-arch-inner {
-  stroke: var(--ab-gold);
-  stroke-width: 1;
-  opacity: 0.85;
-}
-.ab-arch-beads {
-  stroke: var(--ab-gold-light);
-  stroke-width: 2.4;
-  stroke-dasharray: 0 9;
-}
-.ab-stop-deep {
-  stop-color: var(--ab-gold-deep);
-}
-.ab-stop-light {
-  stop-color: var(--ab-gold-light);
-}
-
-/* keystone with flourishes at the crown */
-.ab__keystone {
-  position: absolute;
-  top: calc(var(--ab-arch-h) * 6 / 175);
-  left: 50%;
-  width: 160px;
-  height: 44px;
-  overflow: visible;
-  transform: translate(-50%, -50%);
-}
-.ab-key-line path {
-  fill: none;
-  stroke: var(--ab-gold);
-  stroke-width: 1.2;
-  stroke-linecap: round;
-}
-.ab-key-line path:nth-child(n + 3) {
-  fill: rgb(220 192 122 / 0.35);
-}
-.ab-key-dot,
-.ab-key-core {
-  fill: var(--ab-gold);
-}
-.ab-key-outer {
-  fill: #fff;
-  stroke: var(--ab-gold);
-  stroke-width: 1.5;
-}
-.ab-key-inner {
-  fill: var(--ab-gold-light);
-  stroke: var(--ab-gold-deep);
-  stroke-width: 1;
-}
-.ab-key-core {
-  fill: #fff;
-}
-
-/* pillars: two-tier cap with medallion, lantern, fluted shaft fading into the floor */
-.ab__pillar {
-  position: absolute;
-  top: calc(var(--ab-arch-h) * 0.9);
-  bottom: 0;
-  width: var(--ab-pillar-w);
-}
-.ab__pillar--left {
-  left: 0;
-}
-.ab__pillar--right {
-  right: 0;
-}
-.ab__lantern {
-  position: absolute;
-  bottom: calc(100% + 26px);
-  left: 50%;
-  width: 26px;
-  height: auto;
-  transform: translateX(-50%);
-}
-.ab-lantern-line > * {
-  fill: #fff;
-  stroke: var(--ab-gold);
-  stroke-width: 1.4;
-  stroke-linejoin: round;
-}
-.ab-lantern-line path:first-child,
-.ab-lantern-line rect + path {
-  fill: none;
-}
-.ab-lantern-glow {
-  fill: rgb(226 201 135 / 0.45);
-}
-.ab__capital {
-  position: absolute;
-  bottom: 100%;
-  left: -9px;
-  right: -9px;
-  height: 26px;
-}
-.ab__capital-top {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 10px;
-  border: 1.5px solid var(--ab-gold);
-  background: #fff;
-}
-.ab__capital-mid {
-  position: absolute;
-  inset: 10px 5px 0;
-  display: grid;
-  place-items: center;
-  border: 1.5px solid var(--ab-gold);
-  border-top: 0;
-  background: #fff;
-}
-.ab__medallion {
-  width: 6px;
-  height: 6px;
-  background: var(--ab-gold);
-  transform: rotate(45deg);
-}
-.ab__shaft {
+/* ------------------------------------------------------ Site plan (backdrop) */
+/* Faint everywhere, fainter still behind the story in the middle. */
+.ab__plan {
   position: absolute;
   inset: 0;
-  border-right: 1.5px solid var(--ab-gold);
-  border-left: 1.5px solid var(--ab-gold);
-  background:
-    /* inner flutes */
-    linear-gradient(var(--ab-gold-soft), var(--ab-gold-soft)) 5px 0 / 1px 100% no-repeat,
-    linear-gradient(var(--ab-gold-soft), var(--ab-gold-soft)) calc(100% - 5px) 0 / 1px 100%
-      no-repeat,
-    /* courses */
-    repeating-linear-gradient(to bottom, transparent 0 12px, var(--ab-gold) 12px 13.25px) center /
-      calc(100% - 22px) 100% no-repeat;
-  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 98%);
-  mask-image: linear-gradient(to bottom, #000 62%, transparent 98%);
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.75;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(
+    ellipse 40% 46% at 50% 47%,
+    rgb(0 0 0 / 0.08) 0%,
+    rgb(0 0 0 / 0.14) 60%,
+    #000 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 40% 46% at 50% 47%,
+    rgb(0 0 0 / 0.08) 0%,
+    rgb(0 0 0 / 0.14) 60%,
+    #000 100%
+  );
+}
+.ab__plan :is(path, line, rect, circle) {
+  fill: none;
+  stroke: var(--ab-plan-ink);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.ab__plan text {
+  fill: #c4a660;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+.ab-plan-boundary {
+  stroke-width: 1.4 !important;
+  stroke-dasharray: 14 4 2 4;
+}
+.ab-plan-road path {
+  stroke-dasharray: 10 8;
+}
+.ab-plan-block {
+  stroke-width: 1.3 !important;
+}
+.ab-plan-plot text {
+  font-size: 8px;
+  letter-spacing: 0.06em;
+}
+.ab__plan .ab-plan-plot--hl rect {
+  fill: url(#ab-plan-hatch);
+  stroke: #c4a660;
+  stroke-width: 1.4;
+}
+.ab__plan .ab-plan-hatch {
+  stroke: var(--ab-plan-ink);
+}
+.ab__plan .ab-plan-title {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+}
+.ab-plan-callout circle {
+  fill: #fff;
+  stroke: #c4a660;
+}
+.ab__plan .ab-plan-callout text {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.ab-plan-north path {
+  fill: var(--ab-plan-ink);
+}
+/* Detail A: the villa floor plan, in the same faint ink (walls a touch heavier) */
+.ab__plan .bp text,
+.ab__plan .bp-compass,
+.ab__plan .bp-scale {
+  display: none;
+}
+.ab__plan .bp-fill :is(rect, path) {
+  stroke: none;
+}
+.ab__plan .bp-fill rect {
+  fill: url(#bp-deck);
+}
+.ab__plan .bp-fill path {
+  fill: url(#bp-hatch);
+}
+.ab__plan .bp-wall {
+  stroke: #c4a660;
+  stroke-width: 2;
+}
+.ab__plan .bp-axis line,
+.ab__plan .bp-dim line {
+  stroke-dasharray: 6 3 1 3;
 }
 
-/* corner towers (sized to the space outside the gate) */
+/* corner villas */
 .ab__towers {
   position: absolute;
   bottom: 0;
   z-index: 0;
-  width: calc(var(--ab-gate-x) - 16px);
+  width: calc(var(--ab-corner) - 16px);
   max-width: 230px;
   height: auto;
   overflow: visible;
@@ -250,6 +179,24 @@
 .ab-ground {
   stroke: var(--ab-gold);
   stroke-width: 1.5;
+}
+.ab-mullion,
+.ab-rail {
+  fill: none;
+  stroke: var(--ab-gold);
+  stroke-width: 1;
+}
+.ab-dim path {
+  fill: none;
+  stroke: var(--ab-gold);
+  stroke-width: 0.9;
+}
+.ab-dim text {
+  fill: var(--ab-gold-text);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
 }
 
 /* ------------------------------------------------------------------- Content */
@@ -416,7 +363,7 @@
 /* --------------------------------------------------------------- Responsive */
 @media (min-width: 1024px) and (max-width: 1279px) {
   .ab {
-    --ab-gate-x: 12%;
+    --ab-corner: 12%;
   }
   .ab__content {
     width: min(660px, 100%);
@@ -425,12 +372,9 @@
 
 @media (min-width: 768px) and (max-width: 1023px) {
   .ab {
-    --ab-gate-x: 6%;
-    --ab-arch-h: 130px;
-    --ab-pillar-w: 44px;
     min-height: 720px;
-    padding-top: 160px;
-    padding-bottom: 120px;
+    padding-top: 140px;
+    padding-bottom: 140px;
   }
   .ab__content {
     width: min(540px, 100%);
@@ -443,50 +387,26 @@
   }
 }
 
-/* Phones: the gate spans the screen; the story sits between its pillars. */
+/* Phones */
 @media (max-width: 767px) {
   .ab {
-    --ab-gate-x: 12px;
-    --ab-gate-top: 64px;
-    --ab-arch-h: 84px;
-    --ab-pillar-w: 26px;
     min-height: 0;
-    padding: 140px 50px 72px;
+    padding: 96px 24px 88px;
   }
-  .ab-arch-ticks,
-  .ab-arch-beads {
-    display: none;
-  }
-  .ab__keystone {
-    width: 112px;
-    height: 31px;
-  }
-  .ab__lantern {
-    bottom: calc(100% + 15px);
-    width: 16px;
-  }
-  .ab__capital {
-    left: -5px;
-    right: -5px;
-    height: 16px;
-  }
-  .ab__capital-top {
-    height: 7px;
-  }
-  .ab__capital-mid {
-    inset: 7px 3px 0;
-  }
-  .ab__medallion {
-    width: 4px;
-    height: 4px;
-  }
-  .ab__shaft {
-    background: repeating-linear-gradient(
-        to bottom,
-        transparent 0 11px,
-        var(--ab-gold) 11px 12.25px
-      )
-      center / calc(100% - 10px) 100% no-repeat;
+  .ab__plan {
+    opacity: 0.6;
+    -webkit-mask-image: radial-gradient(
+      ellipse 60% 44% at 50% 52%,
+      rgb(0 0 0 / 0.16) 0%,
+      rgb(0 0 0 / 0.24) 60%,
+      #000 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 60% 44% at 50% 52%,
+      rgb(0 0 0 / 0.16) 0%,
+      rgb(0 0 0 / 0.24) 60%,
+      #000 100%
+    );
   }
   .ab__label {
     gap: 8px;
@@ -558,23 +478,33 @@
   }
 }
 .motion-ok .ab:not(.is-visible) .ab-anim,
-.motion-ok .ab:not(.is-visible) .ab__gate,
+.motion-ok .ab:not(.is-visible) .ab__plan,
 .motion-ok .ab:not(.is-visible) .ab__towers {
   opacity: 0;
 }
 .motion-ok .ab.is-visible .ab-anim {
   animation: ab-up 0.7s var(--ab-ease) var(--ab-d, 0s) both;
 }
-.motion-ok .ab.is-visible .ab__gate,
 .motion-ok .ab.is-visible .ab__towers--left {
   animation: ab-rise 1s var(--ab-ease) 0.08s both;
+}
+@keyframes ab-plan-in {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+.motion-ok .ab.is-visible .ab__plan {
+  animation: ab-plan-in 1.6s var(--ab-ease) both;
 }
 .motion-ok .ab.is-visible .ab__towers--right {
   animation: ab-towers-r 1s var(--ab-ease) 0.08s both;
 }
 @media (prefers-reduced-motion: reduce) {
+  .ab .ab__plan {
+    animation: none !important;
+  }
   .ab .ab-anim,
-  .ab .ab__gate,
   .ab .ab__towers {
     animation: none !important;
     opacity: 1 !important;

@@ -24,7 +24,6 @@
     inset 0 1px 0 rgb(255 255 255 / 0.55),
     inset 0 -1px 0 rgb(90 62 8 / 0.25);
   text-align: center;
-  clip-path: polygon(0 10%, 100% 0, 100% 90%, 0 100%);
 }
 .lx-band__sheen {
   position: absolute;
@@ -280,9 +279,10 @@
   background: linear-gradient(115deg, #a9832f 0%, #d4b05e 50%, #f2dd9c 100%);
   color: #1c1406;
 }
+/* Phones: the three fact cards are hidden (heading and CTA stay). */
 @media (max-width: 767px) {
   .lx-trust__cards {
-    grid-template-columns: minmax(0, 1fr);
+    display: none;
   }
 }
 

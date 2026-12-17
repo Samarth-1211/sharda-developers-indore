@@ -211,6 +211,9 @@ const en = {
       h2b: 'is yours.',
       intro:
         'Both colonies sit on the Indore–Ahmedabad Highway corridor: Sharda Paradise 10 minutes from the airport, Sharda Greens near Pithampur Sector 7. Tap a map to explore the project.',
+      /** Phones show a photo strip instead of the maps. */
+      introPhone:
+        'Both colonies sit on the Indore–Ahmedabad Highway corridor: Sharda Paradise 10 minutes from the airport, Sharda Greens near Pithampur Sector 7. Swipe to look around both colonies.',
       satellite: 'Satellite view',
       openMaps: 'Open in Google Maps',
       amenitiesEyebrow: 'Amenities',

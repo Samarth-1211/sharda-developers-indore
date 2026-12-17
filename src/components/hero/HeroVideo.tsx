@@ -1,19 +1,27 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Img } from '../ui/Img';
 import { cx } from '../../lib/cx';
 
-/** Client film on YouTube: "SHARDA PARADISE INDORE" (Sharda Developers channel). */
-const HERO_FILM = { id: 'H59Mz6sgFeI', title: 'Sharda Paradise, Indore — film' };
-
-const HOST = 'https://www.youtube-nocookie.com/embed/';
+/**
+ * Client film "SHARDA PARADISE INDORE" (Sharda Developers YouTube channel, H59Mz6sgFeI),
+ * self-hosted as muted web encodes (scripts/encode-films.sh). Self-hosting keeps the film
+ * filling the hero everywhere; a YouTube frame is drawn in a corner in Chrome's phone preview.
+ */
+const FILM = {
+  small: '/assets/films/hero-480.mp4',
+  large: '/assets/films/hero-720.mp4',
+};
 
 /**
- * Muted, looping YouTube film filling its (positioned) parent like object-fit: cover.
- * The poster paints first; the player loads only after the page has loaded, and never with
- * reduced motion or Save-Data. It fades in once the player has had a moment to start.
+ * Muted, looping hero film filling its (positioned) parent like object-fit: cover.
+ * The poster paints first; the film loads only after the page has loaded, and never with
+ * reduced motion or Save-Data. Phones get the 480p encode, wider screens 720p. It fades in
+ * once it is actually playing and pauses while the hero is off screen.
  */
 export function HeroVideoBackground({ className }: { className?: string }) {
-  const [load, setLoad] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+  const [src, setSrc] = useState<string | null>(null);
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
@@ -22,7 +30,9 @@ export function HeroVideoBackground({ className }: { className?: string }) {
     if (conn?.saveData) return;
     let t = 0;
     const go = () => {
-      t = window.setTimeout(() => setLoad(true), 400);
+      t = window.setTimeout(() => {
+        setSrc(window.matchMedia('(min-width: 768px)').matches ? FILM.large : FILM.small);
+      }, 300);
     };
     if (document.readyState === 'complete') go();
     else window.addEventListener('load', go, { once: true });
@@ -32,18 +42,25 @@ export function HeroVideoBackground({ className }: { className?: string }) {
     };
   }, []);
 
-  const { id } = HERO_FILM;
-  const src =
-    `${HOST}${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&disablekb=1&fs=0` +
-    '&iv_load_policy=3&modestbranding=1&playsinline=1&rel=0';
+  // Play only while the hero is on screen (saves battery and data further down the page).
+  useEffect(() => {
+    const v = video.current;
+    const el = box.current;
+    if (!src || !v || !el) return;
+    v.muted = true; // set the property too: iOS only autoplays when muted is really on
+    const io = new IntersectionObserver(([e]) => {
+      if (e?.isIntersecting) void v.play().catch(() => undefined);
+      else v.pause();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [src]);
 
   return (
     <div
+      ref={box}
       aria-hidden
-      className={cx(
-        'absolute inset-0 overflow-hidden bg-navy-950 [container-type:size]',
-        className,
-      )}
+      className={cx('absolute inset-0 overflow-hidden bg-navy-950', className)}
     >
       <Img
         name="hero-film-poster"
@@ -52,16 +69,20 @@ export function HeroVideoBackground({ className }: { className?: string }) {
         priority
         className="absolute inset-0 h-full w-full object-cover"
       />
-      {load && (
-        <iframe
+      {src && (
+        <video
+          ref={video}
           src={src}
-          title={HERO_FILM.title}
+          muted
+          loop
+          playsInline
+          autoPlay
+          preload="auto"
+          disablePictureInPicture
           tabIndex={-1}
-          allow="autoplay; encrypted-media; picture-in-picture"
-          referrerPolicy="strict-origin-when-cross-origin"
-          onLoad={() => window.setTimeout(() => setShown(true), 900)}
+          onPlaying={() => setShown(true)}
           className={cx(
-            'hero-video-frame transition-opacity duration-1000',
+            'absolute inset-0 h-full w-full object-cover transition-opacity duration-1000',
             shown ? 'opacity-100' : 'opacity-0',
           )}
         />

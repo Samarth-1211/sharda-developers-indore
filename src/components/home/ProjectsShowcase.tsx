@@ -4,7 +4,7 @@ import { ArrowRight, MapPin } from 'lucide-react';
 import { site } from '../../content/site';
 import { projectList, type Project } from '../../content/projects';
 import { cx } from '../../lib/cx';
-import { FxScope } from '../fx/Effects';
+import { FxScope, NeonCard } from '../fx/Effects';
 import { Img } from '../ui/Img';
 import { ReraChip, StatusChip } from '../ui/primitives';
 
@@ -142,44 +142,118 @@ function ShowcaseCard({ project, index }: { project: Project; index: number }) {
   );
 }
 
+/** Neon border colours on phones: gold and ivory for both (a deeper bronze-gold for Greens). */
+const NEON: Record<Project['slug'], [string, string, string]> = {
+  paradise: ['#c9952b', '#fff4d6', '#e9c46a'],
+  greens: ['#a8781f', '#fbefcf', '#d8b04f'],
+};
+
 /**
- * Phones: a compact photo card, two side by side — gate image, project name and a gold
- * "View more" pill. The whole card is one link to the project page.
+ * Phones: one full-width card per project, stacked, each inside its own rotating neon
+ * gradient border. Photo with status/location, gold index, name and punchline in
+ * Cormorant, four key facts, and the Explore / Book a visit actions.
  */
-function CompactCard({ project, index }: { project: Project; index: number }) {
+function MobileProjectCard({ project, index }: { project: Project; index: number }) {
   const p = site.home.projects;
+  const num = String(index + 1).padStart(2, '0');
   return (
-    <Link
-      to={project.path}
+    <article
       data-reveal
-      style={{ '--d': `${index * 0.08}s` } as CSSProperties}
-      className="group relative block aspect-[3/4] overflow-hidden rounded-[22px] bg-navy-950 shadow-gold ring-1 ring-gold-400/60"
+      aria-label={project.name}
+      style={{ '--d': `${index * 0.1}s` } as CSSProperties}
     >
-      <Img
-        name={project.rowImage}
-        alt=""
-        sizes="50vw"
-        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-active:scale-105"
-      />
-      <span
-        aria-hidden
-        className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/25 to-navy-950/5"
-      />
-      <span className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 px-2 pb-4 text-center">
-        <span className="font-display text-[19px] font-bold uppercase leading-[1.1] tracking-[0.04em] text-white [text-shadow:0_2px_10px_rgb(0_0_0/0.4)]">
-          {project.name}
-        </span>
-        <span className="btn-gold inline-flex min-h-[38px] items-center rounded-full px-5 text-[12px] font-semibold uppercase tracking-[0.08em]">
-          {p.viewMore}
-        </span>
-      </span>
-    </Link>
+      <NeonCard
+        colors={NEON[project.slug]}
+        className="[&>.fx-neon-glow]:opacity-60 [&>.fx-neon]:p-[3px]"
+        innerClassName="overflow-hidden"
+      >
+        <Link
+          to={project.path}
+          tabIndex={-1}
+          aria-hidden
+          className="relative block aspect-[16/11] overflow-hidden"
+        >
+          <Img
+            name={project.rowImage}
+            alt=""
+            sizes="100vw"
+            className="h-full w-full object-cover"
+          />
+          <span className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/10 to-navy-950/20" />
+          <span className="absolute left-4 top-4">
+            <StatusChip status={project.status} className="shadow-soft" />
+          </span>
+          <span className="absolute inset-x-4 bottom-3.5 flex items-center gap-1.5 text-[13.5px] font-semibold text-white">
+            <MapPin aria-hidden className="h-4 w-4 text-gold-200" strokeWidth={2} />
+            {project.location}
+          </span>
+        </Link>
+
+        <div className="px-5 pb-6 pt-5">
+          <div className="flex items-center gap-3">
+            <span
+              aria-hidden
+              className="text-gold-grad font-display text-[40px] font-bold leading-none"
+            >
+              {num}
+            </span>
+            <span
+              aria-hidden
+              className="h-px flex-1 bg-gradient-to-r from-gold-400 to-transparent"
+            />
+          </div>
+
+          <h3 className="mt-3 font-display text-[34px] font-bold leading-[1.02] text-navy-950">
+            {project.name}
+          </h3>
+          <p className="mt-1.5 font-serif text-[21px] italic leading-snug text-gold-ink">
+            {project.cardLine}.
+          </p>
+
+          <dl className="mt-5 grid grid-cols-2 gap-x-5 gap-y-4 border-t border-line pt-5">
+            {project.tiles.map((tile) => (
+              <div key={tile.label} className="relative pl-3.5">
+                <span
+                  aria-hidden
+                  className="absolute bottom-1 left-0 top-1 w-[3px] rounded-full bg-gold-400"
+                />
+                <dt className="font-display text-[21px] font-bold leading-tight text-navy-900">
+                  {tile.value}
+                </dt>
+                <dd className="mt-0.5 text-[12.5px] leading-snug text-ink-500">{tile.label}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <p className="mt-5 text-[11.5px] font-semibold tracking-wide text-ink-500">
+            RERA No. {project.rera}
+          </p>
+
+          <div className="mt-4 grid grid-cols-2 gap-2.5">
+            <Link
+              to={project.path}
+              className="btn-gold inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold uppercase tracking-[0.1em]"
+            >
+              {p.explore}
+              <ArrowRight aria-hidden className="h-4 w-4" strokeWidth={2} />
+              <span className="sr-only"> {project.name}</span>
+            </Link>
+            <a
+              href="#visit"
+              className="btn-gold-outline inline-flex min-h-[48px] items-center justify-center rounded-full px-3 text-[12.5px] font-semibold uppercase tracking-[0.1em]"
+            >
+              {p.book}
+            </a>
+          </div>
+        </div>
+      </NeonCard>
+    </article>
   );
 }
 
 /**
  * "Stop renting dreams. Start owning one." — large editorial project cards (tablet/desktop).
- * Phones get a short gold "Our projects" heading and two compact cards side by side.
+ * Phones get a short gold "Our projects" heading and two stacked neon-bordered cards.
  */
 export function ProjectsShowcase() {
   const p = site.home.projects;
@@ -215,9 +289,9 @@ export function ProjectsShowcase() {
             </p>
           </div>
 
-          <div className="mt-8 grid grid-cols-2 gap-3.5 md:hidden">
+          <div className="mt-8 flex flex-col gap-9 md:hidden">
             {projectList.map((project, i) => (
-              <CompactCard key={project.slug} project={project} index={i} />
+              <MobileProjectCard key={project.slug} project={project} index={i} />
             ))}
           </div>
           <div className="mt-16 hidden flex-col gap-20 md:flex lg:gap-28">

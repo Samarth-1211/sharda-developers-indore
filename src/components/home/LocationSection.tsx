@@ -1,8 +1,9 @@
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { site } from '../../content/site';
-import { projectList, type Project } from '../../content/projects';
+import { projectList, projects, type Project } from '../../content/projects';
+import type { ImageName } from '../../generated/images';
 import { cx } from '../../lib/cx';
 import { FxScope } from '../fx/Effects';
 import { AmenityArt } from '../project/landing/AmenityArt';
@@ -94,7 +95,7 @@ function AmenitiesPanel() {
     <div
       id="amenities"
       data-reveal
-      className="mt-16 scroll-mt-28 rounded-[30px] bg-white p-5 shadow-card ring-1 ring-line sm:p-10"
+      className="mt-16 scroll-mt-28 md:rounded-[30px] md:bg-white md:p-10 md:shadow-card md:ring-1 md:ring-line"
     >
       <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div>
@@ -124,30 +125,30 @@ function AmenitiesPanel() {
                 )}
               >
                 {p.name}
-                <span className={cx('ml-1.5 text-xs', on ? 'text-navy-950/70' : 'text-ink-500')}>
-                  {p.amenities?.length}
-                </span>
               </button>
             );
           })}
         </div>
       </div>
+      {/* Phones: one row of circles that swipes sideways (no tile boxes). Larger: tile grid. */}
       <div id="amenity-grid" role="tabpanel" aria-label={`${project.name} amenities`}>
         <ul
           key={project.slug}
-          className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
+          className="-mx-5 mt-6 flex snap-x scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 pt-2 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:mt-8 md:grid md:grid-cols-3 md:gap-3 md:overflow-visible md:p-0 lg:grid-cols-5 [&::-webkit-scrollbar]:hidden"
         >
           {project.amenities.map((a, i) => (
             <li
               key={a}
-              className="tile-in flex flex-col items-center gap-3 rounded-[20px] bg-white p-4 text-center ring-1 ring-line transition duration-300 hover:-translate-y-1 hover:shadow-gold hover:ring-gold-400/60"
+              className="tile-in flex w-[104px] shrink-0 snap-start flex-col items-center gap-3 text-center transition duration-300 md:w-auto md:rounded-[20px] md:bg-white md:p-4 md:ring-1 md:ring-line md:hover:-translate-y-1 md:hover:shadow-gold md:hover:ring-gold-400/60"
               style={{ '--d': `${i * 0.03}s` } as CSSProperties}
             >
-              {/* Illustration (same artwork as the project page), in a gold-ringed circle. */}
-              <span className="block h-[84px] w-[84px] overflow-hidden rounded-full bg-navy-100 shadow-gold ring-[1.5px] ring-gold-400 ring-offset-[3px] ring-offset-white [&_svg]:block [&_svg]:h-full [&_svg]:w-full">
+              {/* Illustration (same artwork as the project page), on pure white in a gold-ringed circle. */}
+              <span className="block h-[84px] w-[84px] overflow-hidden rounded-full bg-white shadow-gold ring-[1.5px] ring-gold-400 ring-offset-[3px] ring-offset-white [&_svg]:block [&_svg]:h-full [&_svg]:w-full">
                 <AmenityArt name={a} />
               </span>
-              <span className="text-[15px] font-semibold leading-snug text-navy-900">{a}</span>
+              <span className="text-[13px] font-semibold leading-snug text-navy-900 md:text-[15px]">
+                {a}
+              </span>
             </li>
           ))}
         </ul>
@@ -156,7 +157,185 @@ function AmenitiesPanel() {
   );
 }
 
-/** "Indore's next address is yours." — satellite views + amenities, on white. */
+/**
+ * Phones: two rows of project photos (both colonies, from the project galleries) that swipe
+ * sideways together. Asymmetric: the top row is taller, wide and narrow tiles alternate in
+ * opposite order on each row, and the lower row starts a little further in.
+ */
+const STRIP: { image: ImageName; wide: boolean }[][] = [
+  [
+    { image: 'p-gate-dusk', wide: true },
+    { image: 'g-gazebo', wide: false },
+    { image: 'p-jacaranda-walk', wide: true },
+    { image: 'g-aerial-gazebo', wide: false },
+    { image: 'p-pergola', wide: true },
+    { image: 'g-circle-garden', wide: false },
+  ],
+  [
+    { image: 'g-gate-day', wide: false },
+    { image: 'p-garden-aerial', wide: true },
+    { image: 'g-boulevard', wide: false },
+    { image: 'p-lawn-gym', wide: true },
+    { image: 'g-sculpture', wide: false },
+    { image: 'p-linear-park', wide: true },
+  ],
+];
+
+function findPhoto(image: ImageName) {
+  for (const project of projectList) {
+    const item = project.gallery.find((g) => g.image === image);
+    if (item) return { project, item };
+  }
+  return null;
+}
+
+/** Pixels per second for the strip's auto-scroll. */
+const STRIP_SPEED = 28;
+
+/**
+ * Auto-scrolls the strip in a seamless loop (the photos are rendered twice and the position
+ * wraps by one set's width). Pauses while touched or scrolled by hand and resumes 2.5 s after,
+ * runs only while on screen, and stays still with reduced motion.
+ */
+function useAutoScroll(ref: React.RefObject<HTMLDivElement | null>) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let raf = 0;
+    let last = 0;
+    let pos = el.scrollLeft;
+    let visible = false;
+    let holdUntil = 0;
+    // One set's width: from the first photo to the first photo of the repeated set.
+    const period = () => {
+      const row = el.querySelector('ul');
+      const a = row?.querySelector<HTMLElement>('li');
+      const b = row?.querySelector<HTMLElement>('li[data-copy]');
+      return a && b ? b.offsetLeft - a.offsetLeft : 0;
+    };
+    const tick = (t: number) => {
+      raf = 0;
+      if (!visible || reduce.matches) return;
+      const dt = last ? Math.min(t - last, 64) : 0;
+      last = t;
+      if (t >= holdUntil) {
+        const w = period();
+        pos += (STRIP_SPEED * dt) / 1000;
+        if (w > 0 && pos >= w) pos -= w;
+        el.scrollLeft = pos;
+      } else {
+        pos = el.scrollLeft;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    const start = () => {
+      if (!raf && visible && !reduce.matches) {
+        last = 0;
+        raf = requestAnimationFrame(tick);
+      }
+    };
+    const hold = () => {
+      holdUntil = performance.now() + 2500;
+      pos = el.scrollLeft;
+    };
+    // A hand scroll past the end of the first set wraps back too, so it never runs out.
+    const onScroll = () => {
+      if (performance.now() >= holdUntil) return;
+      const w = period();
+      if (w > 0 && el.scrollLeft >= w) el.scrollLeft -= w;
+      pos = el.scrollLeft;
+    };
+    const io = new IntersectionObserver(([e]) => {
+      visible = !!e?.isIntersecting;
+      if (visible) start();
+    });
+    io.observe(el);
+    const opts = { passive: true } as const;
+    el.addEventListener('pointerdown', hold, opts);
+    el.addEventListener('touchstart', hold, opts);
+    el.addEventListener('touchmove', hold, opts);
+    el.addEventListener('wheel', hold, opts);
+    el.addEventListener('scroll', onScroll, opts);
+    reduce.addEventListener('change', start);
+    return () => {
+      io.disconnect();
+      if (raf) cancelAnimationFrame(raf);
+      el.removeEventListener('pointerdown', hold);
+      el.removeEventListener('touchstart', hold);
+      el.removeEventListener('touchmove', hold);
+      el.removeEventListener('wheel', hold);
+      el.removeEventListener('scroll', onScroll);
+      reduce.removeEventListener('change', start);
+    };
+  }, [ref]);
+}
+
+function PhotoStrip() {
+  const ref = useRef<HTMLDivElement>(null);
+  useAutoScroll(ref);
+  return (
+    <div
+      ref={ref}
+      data-reveal
+      className="-mx-5 mt-10 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:-mx-8 sm:px-8 [&::-webkit-scrollbar]:hidden"
+    >
+      <div className="flex w-max flex-col gap-3">
+        {STRIP.map((row, r) => (
+          <ul key={r} className={cx('flex gap-3', r === 1 && 'pl-12')}>
+            {/* The second copy makes the loop seamless; it is hidden from assistive tech. */}
+            {[false, true].flatMap((copy) =>
+              row.map(({ image, wide }, i) => {
+                const found = findPhoto(image);
+                if (!found) return null;
+                const { project, item } = found;
+                return (
+                  <li
+                    key={`${image}${copy ? '-copy' : ''}`}
+                    data-copy={copy && i === 0 ? '' : undefined}
+                    aria-hidden={copy || undefined}
+                  >
+                    <Link
+                      to={project.path}
+                      tabIndex={copy ? -1 : undefined}
+                      draggable={false}
+                      className={cx(
+                        'group relative block overflow-hidden rounded-[20px] bg-navy-950 shadow-soft ring-1 ring-gold-400/50',
+                        r === 0 ? 'h-[210px]' : 'h-[168px]',
+                        wide ? 'w-[272px]' : 'w-[178px]',
+                      )}
+                    >
+                      <Img
+                        name={image}
+                        alt={copy ? '' : item.alt}
+                        sizes={wide ? '272px' : '178px'}
+                        className="h-full w-full object-cover transition-transform duration-700 group-active:scale-105"
+                      />
+                      <span
+                        aria-hidden
+                        className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/5 to-transparent"
+                      />
+                      <span className="absolute inset-x-3.5 bottom-3 text-left">
+                        <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-200">
+                          {projects[project.slug].name}
+                        </span>
+                        <span className="mt-0.5 block font-display text-[17px] font-bold leading-tight text-white">
+                          {item.title}
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                );
+              }),
+            )}
+          </ul>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** "Indore's next address is yours." — satellite views (photo strip on phones) + amenities. */
 export function LocationSection() {
   const l = site.home.location;
   return (
@@ -176,9 +355,15 @@ export function LocationSection() {
             >
               {l.h2a} <span className="text-gold-grad font-serif font-bold">{l.h2b}</span>
             </h2>
-            <p className="mx-auto mt-5 max-w-[60ch] text-[17px] leading-relaxed">{l.intro}</p>
+            <p className="mx-auto mt-5 max-w-[60ch] text-[17px] leading-relaxed">
+              <span className="md:hidden">{l.introPhone}</span>
+              <span className="hidden md:inline">{l.intro}</span>
+            </p>
           </div>
-          <div className="mt-12 grid gap-8 md:grid-cols-2 md:gap-10">
+          <div className="md:hidden">
+            <PhotoStrip />
+          </div>
+          <div className="mt-12 hidden gap-8 md:grid md:grid-cols-2 md:gap-10">
             {projectList.map((p) => (
               <MapCard key={p.slug} project={p} />
             ))}

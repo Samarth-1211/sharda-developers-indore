@@ -192,10 +192,16 @@ export function FilmReel() {
           </div>
         </div>
 
-        {/* Vertical grid so the page scrolls normally (no horizontal-scroll trap on touch). */}
-        <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 lg:gap-5">
+        {/* Phones/tablets: one row that swipes sideways (snaps card by card, edge to edge).
+            Desktop: all five in one row. */}
+        <ul className="-mx-5 mt-8 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-6 pt-2 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:mt-10 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden">
           {f.items.map((film, i) => (
-            <li key={film.id} data-reveal style={{ '--d': `${i * 0.08}s` } as CSSProperties}>
+            <li
+              key={film.id}
+              data-reveal
+              style={{ '--d': `${i * 0.08}s` } as CSSProperties}
+              className="w-[64%] shrink-0 snap-start sm:w-[38%] lg:w-auto"
+            >
               <button
                 ref={(el) => {
                   cards.current[i] = el;

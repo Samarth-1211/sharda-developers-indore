@@ -36,11 +36,11 @@ function Diamond() {
   );
 }
 
-/** Row of five diamonds with what Sharda stands for. */
+/** Row of five diamonds with what Sharda stands for. Tablet/desktop only (hidden on phones). */
 export function Pillars() {
   const p = site.home.pillars;
   return (
-    <section aria-labelledby="pillars-title" className="lx-pillars">
+    <section aria-labelledby="pillars-title" className="lx-pillars max-md:hidden">
       <h2 id="pillars-title" className="lx-pillars__title">
         {p.title}
       </h2>

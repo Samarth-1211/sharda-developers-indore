@@ -1,188 +1,238 @@
 /*
- * Original gold line art for the home About section (AboutBand.tsx): gate arch, keystone,
- * pillar lanterns and corner towers. Colours come from about-band.css (classes only).
+ * Original gold line art for the home About section (AboutBand.tsx), drawn like an
+ * architect's plotting sheet:
+ * - SitePlanArt: a faint colony site plan behind everything (plots, roads, park, club house
+ *   and a "Detail A" villa floor plan from AboutBlueprint.tsx);
+ * - VillasArt: villa elevations with plot dimensions in the bottom corners.
+ * Colours come from about-band.css (classes only).
  */
+import type { ReactNode } from 'react';
+import { AboutBlueprint } from './AboutBlueprint';
 
-type Pt = [number, number];
-type Curve = [Pt, Pt, Pt, Pt];
+/* ------------------------------------------------------------ Site plan */
 
-const bez = ([a, b, c, d]: Curve, t: number): Pt => {
-  const u = 1 - t;
-  const k0 = u * u * u;
-  const k1 = 3 * u * u * t;
-  const k2 = 3 * u * t * t;
-  const k3 = t * t * t;
-  return [
-    k0 * a[0] + k1 * b[0] + k2 * c[0] + k3 * d[0],
-    k0 * a[1] + k1 * b[1] + k2 * c[1] + k3 * d[1],
-  ];
-};
-const mirror = ([x, y]: Pt): Pt => [1000 - x, y];
-const d = (c: Curve) =>
-  `M ${c[0].join(' ')} C ${c[1].join(' ')} ${c[2].join(' ')} ${c[3].join(' ')}`;
-
-/* left halves; the right halves are mirrored */
-const OUTER: Curve = [
-  [30, 148],
-  [230, 38],
-  [380, 6],
-  [478, 6],
+type Span = [number, number];
+const COLS: Span[] = [
+  [48, 292],
+  [352, 664],
+  [776, 1088],
+  [1148, 1392],
 ];
-const BAND: Curve = [
-  [30, 162],
-  [232, 52],
-  [382, 20],
-  [480, 20],
+const ROWS: Span[] = [
+  [48, 364],
+  [436, 772],
 ];
-const INNER: Curve = [
-  [30, 174],
-  [250, 64],
-  [400, 36],
-  [500, 36],
-];
-const BEADS: Curve = [
-  [78, 175],
-  [280, 78],
-  [410, 50],
-  [500, 50],
-];
-const half = (c: Curve) => `${d(c)} ${d(c.map(mirror).reverse() as Curve)}`;
 
-/** Stonework ticks between the outer line and the band (voussoirs). */
-const TICKS = Array.from({ length: 15 }, (_, i) => 0.06 + i * 0.062).flatMap((t) => {
-  const a = bez(OUTER, t);
-  const b = bez(BAND, t);
-  return [
-    [a, b],
-    [mirror(a), mirror(b)],
-  ] as [Pt, Pt][];
-});
+/** One block of back-to-back plots, numbered from `first`. Returns the next number too. */
+function plotBlock([x0, x1]: Span, [y0, y1]: Span, first: number, mark?: number) {
+  const n = Math.max(1, Math.round((x1 - x0 - 16) / 52));
+  const w = (x1 - x0 - 16) / n;
+  const mid = (y0 + y1) / 2;
+  const out: ReactNode[] = [];
+  let no = first;
+  for (const [a, b] of [
+    [y0 + 8, mid],
+    [mid, y1 - 8],
+  ] as Span[]) {
+    for (let i = 0; i < n; i++) {
+      const x = x0 + 8 + i * w;
+      const hl = no === mark;
+      out.push(
+        <g key={no} className={hl ? 'ab-plan-plot ab-plan-plot--hl' : 'ab-plan-plot'}>
+          <rect x={x} y={a} width={w} height={b - a} />
+          <text x={x + w / 2} y={(a + b) / 2 + 3} textAnchor="middle">
+            {String(no).padStart(2, '0')}
+          </text>
+        </g>,
+      );
+      no++;
+    }
+  }
+  return {
+    node: (
+      <g key={`b${first}`}>
+        <rect className="ab-plan-block" x={x0} y={y0} width={x1 - x0} height={y1 - y0} />
+        {out}
+      </g>
+    ),
+    next: no,
+  };
+}
 
-export function ArchArt() {
+/** Dimension string with 45° ticks and a centred label. */
+function Dim({ x1, x2, y, label }: { x1: number; x2: number; y: number; label: string }) {
   return (
-    <svg className="ab__arch" viewBox="0 0 1000 175" preserveAspectRatio="none" focusable="false">
+    <g className="ab-plan-dim">
+      <line x1={x1} y1={y} x2={x2} y2={y} />
+      <line x1={x1 - 4} y1={y + 4} x2={x1 + 4} y2={y - 4} />
+      <line x1={x2 - 4} y1={y + 4} x2={x2 + 4} y2={y - 4} />
+      <text x={(x1 + x2) / 2} y={y - 5} textAnchor="middle">
+        {label}
+      </text>
+    </g>
+  );
+}
+
+export function SitePlanArt() {
+  // plot blocks: top-middle-left, and the whole bottom row
+  const blocks: ReactNode[] = [];
+  let no = 1;
+  for (const [c, r] of [
+    [1, 0],
+    [0, 1],
+    [1, 1],
+    [2, 1],
+    [3, 1],
+  ] as [number, number][]) {
+    // the third plot of the bottom-middle block is the one Detail A shows
+    const b = plotBlock(COLS[c]!, ROWS[r]!, no, c === 1 && r === 1 ? no + 2 : undefined);
+    blocks.push(b.node);
+    no = b.next;
+  }
+  const trees = Array.from({ length: 20 }, (_, i) => 60 + i * 37);
+
+  return (
+    <svg
+      className="ab__plan"
+      viewBox="0 0 1440 820"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+      focusable="false"
+    >
       <defs>
-        <linearGradient id="ab-arch-grad" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" className="ab-stop-deep" />
-          <stop offset="0.5" className="ab-stop-light" />
-          <stop offset="1" className="ab-stop-deep" />
-        </linearGradient>
+        <pattern
+          id="ab-plan-hatch"
+          width="6"
+          height="6"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(45)"
+        >
+          <line x1="0" y1="0" x2="0" y2="6" className="ab-plan-hatch" />
+        </pattern>
       </defs>
-      <path className="ab-arch-outer" d={half(OUTER)} />
-      <path className="ab-arch-band" d={half(BAND)} />
-      <g className="ab-arch-ticks">
-        {TICKS.map(([a, b], i) => (
-          <line key={i} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} />
+
+      {/* site boundary + entry */}
+      <path className="ab-plan-boundary" d="M664 796 H24 V24 H1416 V796 H776" />
+      <path className="ab-plan-entry" d="M720 812 V790 M713 798 L720 790 L727 798" />
+
+      {/* roads: centre lines, the main boulevard's median and avenue trees */}
+      <g className="ab-plan-road">
+        <path d="M322 24 V796 M1118 24 V796 M24 400 H1416" />
+      </g>
+      <g className="ab-plan-median">
+        <rect x="712" y="24" width="16" height="772" />
+        {trees.map((y) => (
+          <circle key={y} cx="720" cy={y} r="5" />
         ))}
       </g>
-      <path className="ab-arch-inner" d={half(INNER)} />
-      <path className="ab-arch-beads" d={half(BEADS)} />
-    </svg>
-  );
-}
 
-/** Keystone: nested diamond with leaf flourishes on both sides. */
-export function KeystoneArt() {
-  const curl = 'M 54 22 C 44 12 30 12 24 20 C 20 26 26 32 32 28 C 36 25 33 20 29 21';
-  const leaf = 'M 40 22 C 34 30 22 32 12 30 C 20 24 30 22 40 22 Z';
-  return (
-    <svg className="ab__keystone" viewBox="0 0 160 44" aria-hidden="true" focusable="false">
-      <g className="ab-key-line">
-        <path d={curl} />
-        <path d={curl} transform="translate(160 0) scale(-1 1)" />
-        <path d={leaf} />
-        <path d={leaf} transform="translate(160 0) scale(-1 1)" />
+      {blocks}
+
+      {/* Detail A: one villa's floor plan, called out from plot (highlighted) in the bottom row */}
+      <rect className="ab-plan-block" x={COLS[0]![0]} y={ROWS[0]![0]} width={244} height={316} />
+      <AboutBlueprint transform="translate(52 96) scale(0.37)" />
+      <text className="ab-plan-title" x="170" y="80" textAnchor="middle">
+        DETAIL A · VILLA PLAN
+      </text>
+      <g className="ab-plan-callout">
+        <circle cx="474" cy="470" r="11" />
+        <text x="474" y="474" textAnchor="middle">
+          A
+        </text>
       </g>
-      <circle className="ab-key-dot" cx="8" cy="22" r="2" />
-      <circle className="ab-key-dot" cx="152" cy="22" r="2" />
-      <rect
-        className="ab-key-outer"
-        x="66"
-        y="8"
-        width="28"
-        height="28"
-        transform="rotate(45 80 22)"
-      />
-      <rect
-        className="ab-key-inner"
-        x="73"
-        y="15"
-        width="14"
-        height="14"
-        transform="rotate(45 80 22)"
-      />
-      <circle className="ab-key-core" cx="80" cy="22" r="3" />
-    </svg>
-  );
-}
 
-/** Lantern on top of a pillar cap. */
-export function LanternArt() {
-  return (
-    <svg className="ab__lantern" viewBox="0 0 40 60" aria-hidden="true" focusable="false">
-      <g className="ab-lantern-line">
-        <path d="M20 2 V8" />
-        <circle cx="20" cy="2.5" r="1.8" />
-        <path d="M8 18 L20 8 L32 18 Z" />
-        <rect x="10" y="18" width="20" height="26" />
-        <path d="M20 18 V44 M10 31 H30" />
-        <path d="M7 44 H33 L30 50 H10 Z" />
-        <path d="M14 50 V56 H26 V50" />
+      {/* park (top, right of the boulevard) */}
+      <g className="ab-plan-park">
+        <rect x="776" y="48" width="312" height="316" />
+        <circle cx="932" cy="206" r="96" />
+        <circle cx="932" cy="206" r="54" />
+        <path d="M932 56 V352 M790 206 H1074" />
+        {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
+          <circle
+            key={a}
+            cx={932 + Math.cos((a * Math.PI) / 180) * 122}
+            cy={206 + Math.sin((a * Math.PI) / 180) * 122}
+            r="9"
+          />
+        ))}
       </g>
-      <rect className="ab-lantern-glow" x="12.5" y="20.5" width="15" height="21" />
+      <text className="ab-plan-title" x="932" y="210" textAnchor="middle">
+        CENTRAL PARK
+      </text>
+
+      {/* club house + pool (top right) */}
+      <g className="ab-plan-club">
+        <rect x="1148" y="48" width="244" height="316" />
+        <rect x="1172" y="96" width="196" height="110" />
+        <path d="M1172 150 H1250 M1250 96 V206" />
+        <rect x="1196" y="236" width="148" height="88" rx="10" />
+        <rect x="1196" y="236" width="148" height="88" rx="10" fill="url(#ab-plan-hatch)" />
+      </g>
+      <text className="ab-plan-title" x="1270" y="80" textAnchor="middle">
+        CLUB HOUSE
+      </text>
+
+      {/* road names and dimension strings */}
+      <g className="ab-plan-label">
+        <text x="326" y="600" transform="rotate(-90 326 600)" textAnchor="middle">
+          9 M ROAD
+        </text>
+        <text x="1122" y="600" transform="rotate(-90 1122 600)" textAnchor="middle">
+          9 M ROAD
+        </text>
+        <text x="170" y="404" textAnchor="middle">
+          12 M ROAD
+        </text>
+        <text x="1270" y="404" textAnchor="middle">
+          12 M ROAD
+        </text>
+        <text x="700" y="640" transform="rotate(-90 700 640)" textAnchor="middle">
+          24 M MAIN ROAD
+        </text>
+      </g>
+      <Dim x1={352} x2={664} y={14} label="PLOTS 30′ × 50′" />
+      <Dim x1={776} x2={1088} y={14} label="1.8 ACRE OPEN SPACE" />
+
+      {/* north point */}
+      <g className="ab-plan-north" transform="translate(1388 778)">
+        <circle r="12" />
+        <path d="M0 -18 L4 0 L0 18 L-4 0 Z" />
+      </g>
     </svg>
   );
 }
 
-/* -------------------------------------------------------------- Towers */
+/* ---------------------------------------------------------------- Villas */
 
-function Windows({
+/** A glazed window with mullions (lit = filled gold). */
+function Glazing({
   x,
   y,
   w,
   h,
-  cols,
-  seed,
+  panes,
+  lit,
 }: {
   x: number;
   y: number;
   w: number;
   h: number;
-  cols: number;
-  seed: number;
+  panes: number;
+  lit?: boolean;
 }) {
-  const pad = 7;
-  const cw = (w - pad * 2) / cols;
-  const rows = Math.floor((h - 14) / 17);
-  const out = [];
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      const lit = (r * 7 + c * 3 + seed) % 5 !== 0;
-      out.push(
-        <rect
-          key={`${r}-${c}`}
-          className={lit ? 'ab-win' : 'ab-win ab-win--off'}
-          x={x + pad + c * cw + cw * 0.2}
-          y={y + 12 + r * 17}
-          width={cw * 0.6}
-          height={9}
-        />,
-      );
-    }
-    if (r % 4 === 3) {
-      out.push(
-        <line
-          key={`f${r}`}
-          className="ab-floor"
-          x1={x + 3}
-          x2={x + w - 3}
-          y1={y + 12 + r * 17 + 13}
-          y2={y + 12 + r * 17 + 13}
-        />,
-      );
-    }
-  }
-  return <>{out}</>;
+  const step = w / panes;
+  return (
+    <g>
+      <rect className={lit ? 'ab-win' : 'ab-win ab-win--off'} x={x} y={y} width={w} height={h} />
+      <path
+        className="ab-mullion"
+        d={Array.from(
+          { length: panes - 1 },
+          (_, i) => `M${x + step * (i + 1)} ${y} V${y + h}`,
+        ).join(' ')}
+      />
+    </g>
+  );
 }
 
 function Tree({ x, r }: { x: number; r: number }) {
@@ -198,9 +248,15 @@ function Tree({ x, r }: { x: number; r: number }) {
   );
 }
 
-/** One corner of towers (the right corner is the same group mirrored in CSS). */
-export function TowersArt({ side }: { side: 'left' | 'right' }) {
+/**
+ * One corner of villas, drawn as an elevation with plot dimensions. The right corner is the
+ * same drawing mirrored in CSS, so its text is mirrored back here.
+ */
+export function VillasArt({ side }: { side: 'left' | 'right' }) {
   const G = 336;
+  const plot = side === 'left' ? 'PLOT 12' : 'PLOT 27';
+  const unflip = (cx: number) =>
+    side === 'right' ? `translate(${cx * 2} 0) scale(-1 1)` : undefined;
   return (
     <svg
       viewBox="0 0 220 340"
@@ -208,38 +264,58 @@ export function TowersArt({ side }: { side: 'left' | 'right' }) {
       focusable="false"
       className={`ab__towers ab__towers--${side}`}
     >
-      {/* B1: tall tower, stepped crown + antenna */}
-      <g className="ab-tower">
-        <path d="M34 2 V22 M30 8 H38" />
-        <rect x="18" y="22" width="32" height="10" />
-        <rect x="10" y="32" width="48" height="10" />
-        <rect x="4" y="42" width="60" height={G - 42} />
-      </g>
-      <Windows x={4} y={42} w={60} h={G - 42} cols={4} seed={1} />
-
-      {/* B2: mid-rise with parapet */}
-      <g className="ab-tower">
-        <rect x="76" y="132" width="52" height={G - 132} />
-        <path d="M72 132 H132 M76 126 H128 V132 M76 126 V132" />
-      </g>
-      <Windows x={76} y={132} w={52} h={G - 132} cols={3} seed={3} />
-
-      {/* B3: slim tower with spire */}
-      <g className="ab-tower">
-        <path d="M152 170 L140 198 H164 Z M152 158 V170" />
-        <rect x="138" y="198" width="28" height={G - 198} />
-      </g>
-      <Windows x={138} y={198} w={28} h={G - 198} cols={1} seed={2} />
-
-      {/* B4: low block with balconies */}
-      <g className="ab-tower">
-        <rect x="174" y="262" width="42" height={G - 262} />
-        <path d="M170 262 H220 M174 286 H216 M174 310 H216" />
+      {/* dimension string over the main villa */}
+      <g className="ab-dim">
+        <path d="M14 140 H150 M10 144 L18 136 M146 144 L154 136 M14 136 V152 M150 136 V152" />
+        <text x="82" y="133" textAnchor="middle" transform={unflip(82)}>
+          {plot} · 30′ × 50′
+        </text>
       </g>
 
-      <Tree x={70} r={11} />
-      <Tree x={134} r={9} />
-      <Tree x={170} r={12} />
+      {/* Villa A: two storeys, flat cantilevered roof */}
+      <g className="ab-tower">
+        <rect x="30" y="158" width="128" height="10" />
+        <rect x="40" y="168" width="110" height="72" />
+        <rect x="8" y="240" width="150" height="8" />
+        <rect x="14" y="248" width="136" height={G - 248} />
+      </g>
+      <Glazing x={52} y={180} w={52} h={46} panes={3} lit />
+      <Glazing x={114} y={180} w={24} h={46} panes={2} />
+      <path
+        className="ab-rail"
+        d="M46 214 H110 V240 M46 214 V240 M54 214 V240 M62 214 V240 M70 214 V240 M78 214 V240 M86 214 V240 M94 214 V240 M102 214 V240"
+      />
+      <Glazing x={24} y={266} w={68} h={50} panes={3} lit />
+      <g className="ab-tower">
+        <rect x="108" y="282" width="22" height={G - 282} />
+        <path d="M125 306 V314 M102 331 H136" />
+      </g>
+      <Glazing x={136} y={266} w={9} h={32} panes={1} />
+
+      {/* Villa B: pitched roof */}
+      <g className="ab-tower">
+        <rect x="162" y="256" width="52" height={G - 256} />
+        <path d="M156 258 L188 226 L220 258 Z" />
+        <path d="M166 256 L188 234 L210 256" />
+      </g>
+      <Glazing x={170} y={270} w={18} h={24} panes={2} lit />
+      <g className="ab-tower">
+        <rect x="194" y="296" width="13" height={G - 296} />
+      </g>
+
+      <Tree x={154} r={10} />
+
+      {/* boundary wall with gate */}
+      <g className="ab-tower">
+        <rect x="0" y="320" width="94" height="16" />
+        <rect x="92" y="312" width="8" height="24" />
+        <rect x="136" y="312" width="8" height="24" />
+        <rect x="144" y="320" width="76" height="16" />
+      </g>
+      <path
+        className="ab-rail"
+        d="M100 322 H136 M106 322 V336 M112 322 V336 M118 322 V336 M124 322 V336 M130 322 V336"
+      />
 
       <path className="ab-ground" d={`M0 ${G} H220`} />
     </svg>
