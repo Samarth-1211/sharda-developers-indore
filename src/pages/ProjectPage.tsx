@@ -3,22 +3,27 @@ import type { ProjectSlug } from '../config';
 import { projects } from '../content/projects';
 import { track } from '../lib/analytics';
 import { Seo } from '../components/seo/Seo';
-import { VisitSection } from '../components/form/VisitSection';
-import { CtaBand } from '../components/home/Extras';
-import {
-  AmenitiesSection,
-  GallerySection,
-  LandmarksSection,
-  PlotsSection,
-  ProjectHero,
-  VideoSection,
-  WhySection,
-} from '../components/project/ProjectSections';
-import { PROJECT_TONE } from '../components/project/tone';
 import { Deferred } from '../components/layout/Deferred';
+import { EnquiryProvider } from '../components/project/landing/Enquiry';
+import {
+  LandingAmenities,
+  LandingConnectivity,
+  LandingHero,
+  LandingIntro,
+  LandingMap,
+  LandingPhotoBand,
+  LandingPropertyNav,
+} from '../components/project/landing/LandingSections';
 
+/**
+ * Project landing page, top to bottom:
+ * hero banner → intro (picture, text, leaf bullets, brochure) → amenities →
+ * location & connectivity → live view of the site → gallery → map → property nav.
+ * Enquiries open in a popup (side tab, brochure button, any #visit link).
+ */
 export function ProjectPage({ slug }: { slug: ProjectSlug }) {
   const project = projects[slug];
+  const { landing } = project;
 
   useEffect(() => {
     track('view_project', { project: slug, content_name: project.name });
@@ -39,7 +44,7 @@ export function ProjectPage({ slug }: { slug: ProjectSlug }) {
   };
 
   return (
-    <div className={PROJECT_TONE[slug].bg}>
+    <div className={`pl pl--${slug}`}>
       <Seo
         title={project.seo.title}
         description={project.seo.description}
@@ -47,27 +52,34 @@ export function ProjectPage({ slug }: { slug: ProjectSlug }) {
         image={project.seo.og}
         jsonLd={[residenceLd]}
       />
-      <ProjectHero project={project} />
-      <Deferred>
-        <GallerySection project={project} />
-      </Deferred>
-      <Deferred>
-        <AmenitiesSection project={project} />
-        <WhySection project={project} />
-      </Deferred>
-      <Deferred>
-        <PlotsSection project={project} />
-      </Deferred>
-      <Deferred>
-        <LandmarksSection project={project} />
-        <VideoSection project={project} />
-      </Deferred>
-      <Deferred>
-        <VisitSection defaultProject={slug} eyebrow={`Book a visit · ${project.name}`} />
-        <div className="pt-section-sm md:pt-section">
-          <CtaBand />
+      <EnquiryProvider slug={slug}>
+        <LandingHero project={project} />
+        {/* Everything after the hero slides up over it like a curtain. */}
+        <div className="pl-curtain">
+          <LandingIntro project={project} />
+          <Deferred>
+            <LandingAmenities project={project} />
+          </Deferred>
+          <Deferred>
+            <LandingConnectivity project={project} />
+          </Deferred>
+          <Deferred>
+            {landing.liveView && (
+              <LandingPhotoBand
+                id="live-view"
+                title="Live View Of Our Project"
+                photos={landing.liveView}
+                filled
+              />
+            )}
+            <LandingPhotoBand id="gallery" title="Gallery" photos={project.gallery} />
+          </Deferred>
+          <Deferred>
+            <LandingMap project={project} />
+            <LandingPropertyNav project={project} />
+          </Deferred>
         </div>
-      </Deferred>
+      </EnquiryProvider>
     </div>
   );
 }

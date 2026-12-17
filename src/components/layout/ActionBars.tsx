@@ -12,7 +12,7 @@ export function WhatsAppFab() {
       rel="noopener noreferrer"
       aria-label="Chat with Sharda Developers on WhatsApp"
       data-track="fab"
-      className="fixed bottom-6 right-6 z-40 hidden h-14 w-14 place-items-center rounded-full bg-green-700 text-white shadow-lift transition duration-200 ease-brand hover:-translate-y-1 lg:grid"
+      className="wa-fab btn-gold fixed bottom-6 right-6 z-40 hidden h-14 w-14 place-items-center rounded-full transition duration-200 ease-brand hover:-translate-y-1 lg:grid"
     >
       <MessageCircle aria-hidden className="h-6 w-6" strokeWidth={1.75} />
     </a>

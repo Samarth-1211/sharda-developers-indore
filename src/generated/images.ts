@@ -281,6 +281,18 @@ export const images = {
     ],
     "alpha": false
   },
+  "hero-film-poster": {
+    "src": "/assets/hero-film-poster.jpg",
+    "width": 1280,
+    "height": 720,
+    "widths": [
+      480,
+      768,
+      1200,
+      1280
+    ],
+    "alpha": false
+  },
   "hero-foliage": {
     "src": "/assets/hero-foliage.png",
     "width": 2400,
@@ -496,6 +508,61 @@ export const images = {
     ],
     "alpha": false
   },
+  "p-site-aerial-rows": {
+    "src": "/assets/p-site-aerial-rows.jpg",
+    "width": 1080,
+    "height": 854,
+    "widths": [
+      480,
+      768,
+      1080
+    ],
+    "alpha": false
+  },
+  "p-site-aerial-tank": {
+    "src": "/assets/p-site-aerial-tank.jpg",
+    "width": 1080,
+    "height": 854,
+    "widths": [
+      480,
+      768,
+      1080
+    ],
+    "alpha": false
+  },
+  "p-site-aerial-wide": {
+    "src": "/assets/p-site-aerial-wide.jpg",
+    "width": 1080,
+    "height": 854,
+    "widths": [
+      480,
+      768,
+      1080
+    ],
+    "alpha": false
+  },
+  "p-site-boundary": {
+    "src": "/assets/p-site-boundary.jpg",
+    "width": 1080,
+    "height": 854,
+    "widths": [
+      480,
+      768,
+      1080
+    ],
+    "alpha": false
+  },
+  "p-site-cc-road": {
+    "src": "/assets/p-site-cc-road.jpg",
+    "width": 1080,
+    "height": 854,
+    "widths": [
+      480,
+      768,
+      1080
+    ],
+    "alpha": false
+  },
   "p-site-plan": {
     "src": "/assets/p-site-plan.jpg",
     "width": 2000,
@@ -506,6 +573,17 @@ export const images = {
       1200,
       1600,
       2000
+    ],
+    "alpha": false
+  },
+  "p-site-road-dusk": {
+    "src": "/assets/p-site-road-dusk.jpg",
+    "width": 1080,
+    "height": 854,
+    "widths": [
+      480,
+      768,
+      1080
     ],
     "alpha": false
   },
@@ -585,6 +663,17 @@ export const images = {
     "src": "/assets/sharda-paradise-logo.png",
     "width": 1200,
     "height": 579,
+    "widths": [
+      200,
+      400,
+      800
+    ],
+    "alpha": true
+  },
+  "sharda-paradise-wordmark": {
+    "src": "/assets/sharda-paradise-wordmark.png",
+    "width": 1200,
+    "height": 480,
     "widths": [
       200,
       400,

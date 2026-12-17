@@ -174,32 +174,22 @@ export function FilmReel() {
       id="films"
       aria-labelledby="films-title"
       data-section="films"
-      className="section-pad relative overflow-hidden bg-navy-950 [&_:focus-visible]:outline-white"
+      className="section-pad relative overflow-hidden border-t border-line bg-white"
     >
-      <div
-        aria-hidden
-        className="blob-navy pointer-events-none absolute -left-40 -top-40 h-[620px] w-[620px] rounded-full mix-blend-screen"
-      />
       <div className="container-content relative">
         <div
           data-reveal
           className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-12"
         >
           <div>
-            <p className="eyebrow text-gold-400">{f.eyebrow}</p>
+            <p className="eyebrow text-gold-ink">{f.eyebrow}</p>
             <h2
               id="films-title"
-              className="mt-3 font-display text-[clamp(32px,4.4vw,56px)] font-extrabold leading-[1.04] tracking-[-0.03em] text-white"
+              className="mt-3 font-display text-[clamp(32px,4.4vw,56px)] font-bold leading-[1.04] text-navy-950"
             >
-              {f.h2a} <span className="text-gold-400">{f.h2b}</span>
+              {f.h2a} <span className="text-gold-grad font-serif font-bold">{f.h2b}</span>
             </h2>
           </div>
-          <p
-            lang="hi"
-            className="max-w-[44ch] font-hindi text-[clamp(20px,1.8vw,26px)] font-medium leading-[1.5] text-white/85"
-          >
-            &ldquo;{f.intro}&rdquo;
-          </p>
         </div>
 
         {/* Vertical grid so the page scrolls normally (no horizontal-scroll trap on touch). */}
@@ -215,7 +205,7 @@ export function FilmReel() {
                   last.current = i;
                   setOpen(i);
                 }}
-                className="group relative block aspect-[9/16] w-full overflow-hidden rounded-[20px] bg-navy-900 text-left shadow-deep ring-1 ring-white/10 transition duration-300 ease-brand hover:-translate-y-1.5 hover:ring-2 hover:ring-gold-400"
+                className="group relative block aspect-[9/16] w-full overflow-hidden rounded-[20px] bg-navy-900 text-left shadow-gold ring-1 ring-gold-400/60 transition duration-300 ease-brand hover:-translate-y-1.5 hover:ring-2 hover:ring-gold-400"
               >
                 <img
                   src={posterUrl(film.id)}
@@ -273,7 +263,7 @@ export function FilmReel() {
         <div className="mt-8 flex justify-center">
           <a
             href="#visit"
-            className="inline-flex min-h-[48px] items-center rounded-full bg-gold-400 px-7 font-display text-[15px] font-bold text-navy-900 shadow-soft transition hover:-translate-y-0.5"
+            className="btn-gold inline-flex min-h-[48px] items-center rounded-full px-8 font-sans text-[14px] font-semibold uppercase tracking-[0.12em] hover:-translate-y-0.5"
           >
             {f.book}
           </a>

@@ -3,7 +3,7 @@ import { ChevronDown, Phone } from 'lucide-react';
 import { config } from '../../config';
 import { lines, site } from '../../content/site';
 import { ButtonLink, WhatsAppLink } from '../ui/Button';
-import { HindiLine, Punch } from '../ui/primitives';
+import { Punch } from '../ui/primitives';
 import { cx } from '../../lib/cx';
 
 /** Renders only when real buyer testimonials exist in content. Never ship placeholders. */
@@ -109,7 +109,6 @@ export function CtaBand({ bookHref = '#visit' }: { bookHref?: string }) {
               {site.cta.title}
             </h2>
             <Punch className="mt-2 text-xl text-gold-ink">{lines.weekend.en}</Punch>
-            <HindiLine k="weekend" className="mt-1 text-lg text-navy-700" />
           </div>
           <div className="relative mt-7 flex flex-wrap gap-3 md:mt-0 md:shrink-0">
             <ButtonLink href={config.phone.href} track="cta-band">

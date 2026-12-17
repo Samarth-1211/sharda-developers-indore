@@ -5,10 +5,13 @@
 @import '@fontsource/inter/400.css';
 @import '@fontsource/inter/500.css';
 @import '@fontsource/inter/600.css';
-@import '@fontsource/playfair-display/500-italic.css';
-@import '@fontsource/playfair-display/600-italic.css';
-@import '@fontsource/mukta/500.css';
-@import '@fontsource/mukta/600.css';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/cormorant-garamond/700.css';
+@import './project-landing.css';
+@import './about-band.css';
+@import './visit-sketch.css';
+@import './luxe.css';
 
 @tailwind base;
 @tailwind components;
@@ -25,6 +28,13 @@
 }
 
 @layer base {
+  /* No italics anywhere: emphasis is upright (accents use bold + gold instead). */
+  em,
+  i,
+  cite,
+  address {
+    font-style: normal;
+  }
   html {
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: calc(var(--header-h) + 16px);
@@ -42,14 +52,20 @@
   h4 {
     @apply font-display text-navy-900;
   }
-  :focus-visible {
-    outline: 2px solid theme('colors.navy.700');
-    outline-offset: 3px;
-    box-shadow: 0 0 0 6px theme('colors.navy.700 / 18%');
-    border-radius: 12px;
+  /* Cormorant defaults to old-style figures; prices, distances and years read better lining. */
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display,
+  .font-serif {
+    font-variant-numeric: lining-nums;
   }
-  [lang='hi'] {
-    font-family: theme('fontFamily.hindi');
+  :focus-visible {
+    outline: 2px solid theme('colors.gold.ink');
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px theme('colors.gold.400 / 22%');
+    border-radius: 12px;
   }
   ::selection {
     background: theme('colors.gold.200');
@@ -68,10 +84,87 @@
     @apply font-sans text-eyebrow font-semibold uppercase text-gold-ink;
   }
   .punch {
-    @apply font-serif font-semibold italic;
+    @apply font-serif font-bold;
   }
-  .hindi-accent {
-    @apply font-hindi text-hindi font-semibold;
+  /* Gold-foil text: dark antique gold at the edges, brighter in the middle. The solid
+     colour is the fallback where background-clip:text is unsupported. */
+  .text-gold-grad {
+    color: theme('colors.gold.ink');
+    background-image: linear-gradient(
+      100deg,
+      #6b4e12 0%,
+      #9c772a 28%,
+      #b8913a 50%,
+      #9c772a 72%,
+      #6b4e12 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  /* Shiny gold pill button; the highlight slides across on hover. */
+  .btn-gold {
+    color: #1c1406;
+    background-image: linear-gradient(
+      115deg,
+      #a9832f 0%,
+      #d4b05e 30%,
+      #f2dd9c 50%,
+      #d4b05e 70%,
+      #a9832f 100%
+    );
+    background-size: 220% 100%;
+    background-position: 0% 0;
+    box-shadow:
+      0 10px 24px rgb(138 106 34 / 0.26),
+      inset 0 1px 0 rgb(255 255 255 / 0.5);
+    transition:
+      background-position 0.7s var(--ease),
+      transform 0.2s var(--ease),
+      box-shadow 0.2s var(--ease);
+  }
+  .btn-gold:hover {
+    background-position: 100% 0;
+    box-shadow:
+      0 14px 32px rgb(138 106 34 / 0.34),
+      inset 0 1px 0 rgb(255 255 255 / 0.5);
+  }
+  /* Outline twin of .btn-gold. */
+  .btn-gold-outline {
+    border: 1.5px solid theme('colors.gold.400');
+    color: theme('colors.gold.ink');
+    background: #fff;
+    transition:
+      background-color 0.2s var(--ease),
+      border-color 0.2s var(--ease);
+  }
+  .btn-gold-outline:hover {
+    background: theme('colors.navy.100');
+    border-color: theme('colors.gold.ink');
+  }
+  /* Thin gold rule that fades out at both ends. */
+  .gold-rule {
+    background-image: linear-gradient(90deg, transparent, theme('colors.gold.400'), transparent);
+  }
+  /* YouTube player filling its box like object-fit: cover (box has container-type: size). */
+  .hero-video-frame {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100cqw, 177.78cqh);
+    height: max(100cqh, 56.25cqw);
+    border: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+  }
+  /* Soft warm glow used behind hero copy. */
+  .gold-glow {
+    background: radial-gradient(
+      ellipse 60% 55% at 50% 45%,
+      rgb(243 230 196 / 0.55) 0%,
+      rgb(250 243 226 / 0.35) 45%,
+      transparent 75%
+    );
   }
   .blob-navy {
     background: radial-gradient(circle at center, theme('colors.navy.700 / 20%'), transparent 66%);
@@ -381,57 +474,6 @@
   animation: hero-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   animation-delay: var(--d, 0s);
 }
-@keyframes hero-panel-in {
-  from {
-    transform: translate3d(32px, 16px, 0);
-  }
-  to {
-    transform: none;
-  }
-}
-.motion-ok .hero-panel-in {
-  animation: hero-panel-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: var(--d, 0s);
-}
-/* soft glow just outside the ring, never over the white disc */
-/* Hero sky: soft blue at the top to near-white at the horizon, with very soft clouds. */
-.hero-sky {
-  background: linear-gradient(
-    180deg,
-    theme('colors.sky.top') 0%,
-    theme('colors.sky.horizon') 78%,
-    theme('colors.sky.horizon') 100%
-  );
-}
-.hero-text-wash {
-  background: linear-gradient(
-    180deg,
-    rgba(244, 250, 253, 0.78) 0%,
-    rgba(244, 250, 253, 0.7) 45%,
-    rgba(244, 250, 253, 0) 70%
-  );
-}
-@media (min-width: 1024px) {
-  .hero-text-wash {
-    background: linear-gradient(
-      90deg,
-      rgba(244, 250, 253, 0.8) 0%,
-      rgba(244, 250, 253, 0.68) 32%,
-      rgba(244, 250, 253, 0) 52%
-    );
-  }
-}
-.hero-cloud {
-  border-radius: 9999px;
-  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0));
-}
-.hero-glass {
-  background: rgba(255, 255, 255, 0.82);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 12px 30px rgba(20, 38, 80, 0.1);
-}
 /* Gallery tiles fade up in a quick stagger (also on filter change). */
 .motion-ok .tile-in {
   animation: fade-up 0.6s var(--ease) both;
@@ -441,118 +483,6 @@
 /* Count-up numbers stay hidden until JS takes over (prevents final→0 flash). */
 .motion-ok [data-count]:not([data-counted]) {
   opacity: 0;
-}
-
-/* ------------------------------------------------------------------------- */
-/* Hero upgrade — drifting mesh, card neon auras, headline shine (mobile).    */
-/* All gated by .motion-ok.loops-on and paused off-screen via [data-paused]   */
-/* (the hero sets it through usePauseWhenHidden); reduced-motion turns them    */
-/* off through the global block below. Only transform / background-position.  */
-/* ------------------------------------------------------------------------- */
-
-/* Mesh-gradient blobs slowly float on alternate loops. */
-@keyframes fx-hero-blob {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  to {
-    transform: translate3d(var(--mx, 6%), var(--my, -5%), 0) scale(1.28);
-  }
-}
-.fx-hero-blob {
-  border-radius: 9999px;
-  filter: blur(42px);
-  opacity: 0.5;
-}
-.motion-ok.loops-on .fx-hero-blob {
-  animation: fx-hero-blob var(--dur, 16s) ease-in-out infinite alternate;
-  animation-delay: var(--d, 0s);
-  will-change: transform;
-}
-
-/* Neon aura: a soft conic gradient slowly rotating behind each project card. */
-@keyframes fx-hero-aura {
-  to {
-    transform: rotate(360deg);
-  }
-}
-.fx-hero-aura {
-  background: conic-gradient(from 0deg, var(--c1), var(--c2), var(--c3), var(--c2), var(--c1));
-  filter: blur(22px);
-  opacity: 0.6;
-  border-radius: 38% 42% 40% 44%;
-}
-.motion-ok.loops-on .fx-hero-aura {
-  animation: fx-hero-aura var(--dur, 12s) linear infinite;
-  will-change: transform;
-}
-
-/* A light band sweeps across the "Sharda Developers" headline (phones/tablets). */
-@keyframes fx-hero-shine {
-  0%,
-  18% {
-    background-position: 135% 0;
-  }
-  82%,
-  100% {
-    background-position: -135% 0;
-  }
-}
-.motion-ok .fx-hero-shine {
-  background-image: linear-gradient(
-    100deg,
-    theme('colors.navy.900') 0%,
-    theme('colors.navy.900') 38%,
-    theme('colors.royal.600') 47%,
-    #eaf2ff 50%,
-    theme('colors.royal.600') 53%,
-    theme('colors.navy.900') 62%,
-    theme('colors.navy.900') 100%
-  );
-  background-size: 260% 100%;
-  background-position: 135% 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.motion-ok.loops-on .fx-hero-shine {
-  animation: fx-hero-shine 5.5s ease-in-out infinite;
-}
-@media (min-width: 1024px) {
-  /* Desktop headline keeps its original solid navy — unchanged design. */
-  .motion-ok .fx-hero-shine {
-    background: none;
-    -webkit-background-clip: border-box;
-    background-clip: border-box;
-    -webkit-text-fill-color: theme('colors.navy.900');
-    color: theme('colors.navy.900');
-    animation: none;
-  }
-}
-
-/* Mobile project cards: neon gradient border with a slow motion-safe drift. */
-.fx-neon-border {
-  background-image: linear-gradient(135deg, #22d3ee, #34d399, #3b82f6, #22d3ee);
-  background-size: 220% 220%;
-  background-position: 0% 50%;
-}
-@keyframes fx-neon-border {
-  to {
-    background-position: 220% 50%;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .fx-neon-border-anim {
-    animation: fx-neon-border 9s linear infinite;
-  }
-}
-
-/* Mobile (< md): the stacked cards fade up (staggered) instead of the fan's side slide-in.
-   Transform/opacity only, so one card's entrance never shifts the other's layout. */
-@media (max-width: 767px) {
-  .motion-ok .hero-panel-in {
-    animation: hero-fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) both;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

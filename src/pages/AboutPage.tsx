@@ -1,14 +1,13 @@
 import type { CSSProperties } from 'react';
 import { BadgeCheck, CalendarCheck, HeartHandshake, ScrollText, Trees } from 'lucide-react';
 import { lines, site } from '../content/site';
-import tokens from '../design/tokens.json';
 import { projects } from '../content/projects';
 import { Seo } from '../components/seo/Seo';
 import { Journey } from '../components/about/Journey';
 import { VisitSection } from '../components/form/VisitSection';
 import { Deferred } from '../components/layout/Deferred';
 import { Img } from '../components/ui/Img';
-import { Eyebrow, HindiLine, Punch, SectionHeading, StatusChip } from '../components/ui/primitives';
+import { Eyebrow, Punch, SectionHeading, StatusChip } from '../components/ui/primitives';
 
 const d = (s: number) => ({ '--d': `${s}s` }) as CSSProperties;
 
@@ -32,16 +31,8 @@ export function AboutPage() {
       <section
         aria-labelledby="about-page-title"
         data-section="about-hero"
-        className="relative overflow-hidden bg-cream pb-section-sm pt-10 md:pb-section md:pt-14"
+        className="relative overflow-hidden bg-white pb-section-sm pt-10 md:pb-section md:pt-14"
       >
-        <div
-          aria-hidden
-          className="blob-gold pointer-events-none absolute -left-40 top-0 h-[520px] w-[520px] rounded-full"
-        />
-        <div
-          aria-hidden
-          className="plot-grid pointer-events-none absolute inset-x-0 bottom-0 h-1/2"
-        />
         <div className="container-content relative grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
           <div>
             <div className="intro" style={d(0.1)}>
@@ -49,22 +40,11 @@ export function AboutPage() {
             </div>
             <h1
               id="about-page-title"
-              className="intro-text mt-4 text-h1 font-extrabold text-navy-900"
+              className="intro-text mt-4 text-h1 font-extrabold text-navy-950"
               style={d(0.2)}
             >
               {a.h1a}{' '}
-              <span
-                className="fx-gradient-text font-serif font-semibold italic tracking-normal text-green-700"
-                style={
-                  {
-                    '--g1': tokens.colors['green-700'],
-                    '--g2': tokens.colors['royal-800'],
-                    '--g3': tokens.colors['teal-650'],
-                  } as CSSProperties
-                }
-              >
-                {a.h1b}
-              </span>
+              <span className="text-gold-grad font-serif font-bold tracking-normal">{a.h1b}</span>
             </h1>
             {a.intro.map((p, i) => (
               <p
@@ -77,12 +57,11 @@ export function AboutPage() {
             ))}
             <div className="intro" style={d(0.6)}>
               <Punch className="mt-6 text-punch text-gold-ink">{lines.trust.en}</Punch>
-              <HindiLine k="trust" className="mt-1 text-navy-700" />
             </div>
           </div>
 
           <div className="intro-text relative" style={d(0.3)}>
-            <div className="relative h-[320px] overflow-hidden rounded-[24px] shadow-deep sm:h-[440px]">
+            <div className="relative h-[320px] overflow-hidden rounded-[24px] shadow-deep ring-1 ring-gold-400/60 ring-offset-[6px] sm:h-[440px]">
               {/* TODO: swap for real photos of the delivered colony when the client has them. */}
               <Img
                 name="g-boulevard"
@@ -113,7 +92,10 @@ export function AboutPage() {
 
       {/* Journey */}
       <Deferred>
-        <section aria-labelledby="journey-title" className="section-pad bg-white">
+        <section
+          aria-labelledby="journey-title"
+          className="section-pad border-t border-line bg-white"
+        >
           <div className="container-content grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
             <div data-reveal id="journey-title">
               <SectionHeading eyebrow={a.journey.eyebrow} a={a.journey.h2a} b={a.journey.h2b} />
@@ -126,7 +108,10 @@ export function AboutPage() {
 
       {/* Values */}
       <Deferred>
-        <section aria-labelledby="values-title" className="section-pad">
+        <section
+          aria-labelledby="values-title"
+          className="section-pad border-t border-line bg-white"
+        >
           <div className="container-content">
             <div data-reveal id="values-title" className="mx-auto max-w-[720px] text-center">
               <SectionHeading eyebrow={a.values.eyebrow} a={a.values.h2a} b={a.values.h2b} center />
@@ -139,12 +124,12 @@ export function AboutPage() {
                     key={v.title}
                     data-reveal
                     style={d(i * 0.08)}
-                    className="flex flex-col rounded-card bg-white p-6 shadow-soft ring-1 ring-line"
+                    className="flex flex-col rounded-card bg-white p-6 shadow-gold ring-1 ring-gold-400/40 transition duration-300 hover:-translate-y-1 hover:ring-gold-400"
                   >
-                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-navy-100 text-navy-700">
+                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-navy-100 text-gold-ink">
                       <Icon aria-hidden className="h-6 w-6" strokeWidth={1.75} />
                     </span>
-                    <h3 className="mt-5 text-lg font-bold leading-snug">{v.title}</h3>
+                    <h3 className="mt-5 text-[22px] font-bold leading-snug">{v.title}</h3>
                     <p className="mt-2 text-[15px] leading-relaxed">{v.body}</p>
                   </li>
                 );
@@ -156,17 +141,20 @@ export function AboutPage() {
 
       {/* Promise */}
       <Deferred>
-        <section aria-labelledby="promise-title" className="bg-cream py-section-sm md:py-section">
+        <section
+          aria-labelledby="promise-title"
+          className="border-t border-line bg-white py-section-sm md:py-section"
+        >
           <div data-reveal className="container-content max-w-[860px] text-center">
             <Eyebrow center>
               <span id="promise-title">{a.promise.eyebrow}</span>
             </Eyebrow>
             <blockquote className="mt-6">
-              <p className="font-serif text-[clamp(26px,3.2vw,40px)] font-semibold italic leading-snug text-navy-900">
+              <p className="font-serif text-[clamp(26px,3.2vw,40px)] font-bold leading-snug text-navy-950">
                 &ldquo;{a.promise.text}&rdquo;
               </p>
             </blockquote>
-            <p className="mt-6 font-display text-sm font-bold uppercase tracking-[0.2em] text-ink-500">
+            <p className="mt-6 font-sans text-sm font-semibold uppercase tracking-[0.2em] text-gold-ink">
               {site.company.name} · {site.company.city}
             </p>
           </div>

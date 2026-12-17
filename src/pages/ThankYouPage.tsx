@@ -10,7 +10,7 @@ import { track } from '../lib/analytics';
 import { Seo } from '../components/seo/Seo';
 import { ButtonLink, WhatsAppLink } from '../components/ui/Button';
 import { Img } from '../components/ui/Img';
-import { HindiLine, Punch, ReraChip } from '../components/ui/primitives';
+import { Punch, ReraChip } from '../components/ui/primitives';
 
 function CheckMark() {
   const reduce = useReducedMotion();
@@ -100,7 +100,6 @@ export function ThankYouPage() {
           {site.thankYou.h1}
         </h1>
         <Punch className="mt-5 text-punch text-green-700">{lines.thanks.en}</Punch>
-        <HindiLine k="thanks" className="mt-2 text-navy-700" />
         <p className="mt-6 text-[17px]">
           We&rsquo;ve received your request for <strong className="text-navy-900">{label}</strong>.
           Our team will call you to confirm a convenient time.

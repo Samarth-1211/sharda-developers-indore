@@ -1,55 +1,13 @@
 import { useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  ArrowRight,
-  BrickWall,
-  Dumbbell,
-  DoorOpen,
-  Droplets,
-  ExternalLink,
-  Flower2,
-  Footprints,
-  LandPlot,
-  LayoutGrid,
-  Lightbulb,
-  Route,
-  ShieldCheck,
-  Tent,
-  ToyBrick,
-  Trees,
-  Trophy,
-  Waves,
-  Zap,
-  type LucideIcon,
-} from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import { site } from '../../content/site';
 import { projectList, type Project } from '../../content/projects';
-import tokens from '../../design/tokens.json';
 import { cx } from '../../lib/cx';
-import { FxScope, RetroGrid } from '../fx/Effects';
+import { FxScope } from '../fx/Effects';
+import { AmenityArt } from '../project/landing/AmenityArt';
 import { Img } from '../ui/Img';
 import { ReraChip } from '../ui/primitives';
-
-/** Icon for an amenity name (keyword match; falls back to a grid icon). */
-const ICONS: [RegExp, LucideIcon][] = [
-  [/gate/i, DoorOpen],
-  [/tank/i, Droplets],
-  [/play|kids|children/i, ToyBrick],
-  [/gym/i, Dumbbell],
-  [/jogging|walking/i, Footprints],
-  [/light/i, Lightbulb],
-  [/electric/i, Zap],
-  [/storm|drainage/i, Waves],
-  [/road/i, Route],
-  [/wall/i, BrickWall],
-  [/secure/i, ShieldCheck],
-  [/gazebo/i, Tent],
-  [/basketball|court/i, Trophy],
-  [/women|flower/i, Flower2],
-  [/lawn/i, LandPlot],
-  [/garden/i, Trees],
-];
-const iconFor = (name: string) => ICONS.find(([re]) => re.test(name))?.[1] ?? LayoutGrid;
 
 function MapCard({ project }: { project: Project }) {
   const l = site.home.location;
@@ -162,15 +120,11 @@ function AmenitiesPanel() {
                 onClick={() => setActive(p.slug)}
                 className={cx(
                   'min-h-[44px] whitespace-nowrap rounded-full px-4 text-sm font-semibold transition sm:px-5',
-                  on
-                    ? p.slug === 'paradise'
-                      ? 'bg-royal-800 text-white shadow-soft'
-                      : 'bg-green-700 text-white shadow-soft'
-                    : 'text-ink-600 hover:text-navy-900',
+                  on ? 'btn-gold' : 'text-ink-600 hover:text-gold-ink',
                 )}
               >
                 {p.name}
-                <span className={cx('ml-1.5 text-xs', on ? 'text-white/75' : 'text-ink-500')}>
+                <span className={cx('ml-1.5 text-xs', on ? 'text-navy-950/70' : 'text-ink-500')}>
                   {p.amenities?.length}
                 </span>
               </button>
@@ -183,42 +137,30 @@ function AmenitiesPanel() {
           key={project.slug}
           className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
         >
-          {project.amenities.map((a, i) => {
-            const Icon = iconFor(a);
-            const paradise = project.slug === 'paradise';
-            return (
-              <li
-                key={a}
-                className="tile-in flex min-h-[112px] flex-col justify-between gap-3 rounded-[20px] bg-bg p-4 ring-1 ring-line transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-card"
-                style={{ '--d': `${i * 0.03}s` } as CSSProperties}
-              >
-                <span
-                  className={cx(
-                    'grid h-11 w-11 place-items-center rounded-2xl',
-                    paradise ? 'bg-royal-100 text-royal-800' : 'bg-green-100 text-green-700',
-                  )}
-                >
-                  <Icon aria-hidden className="h-5 w-5" strokeWidth={1.75} />
-                </span>
-                <span className="text-[15px] font-semibold leading-snug text-navy-900">{a}</span>
-              </li>
-            );
-          })}
+          {project.amenities.map((a, i) => (
+            <li
+              key={a}
+              className="tile-in flex flex-col items-center gap-3 rounded-[20px] bg-white p-4 text-center ring-1 ring-line transition duration-300 hover:-translate-y-1 hover:shadow-gold hover:ring-gold-400/60"
+              style={{ '--d': `${i * 0.03}s` } as CSSProperties}
+            >
+              {/* Illustration (same artwork as the project page), in a gold-ringed circle. */}
+              <span className="block h-[84px] w-[84px] overflow-hidden rounded-full bg-navy-100 shadow-gold ring-[1.5px] ring-gold-400 ring-offset-[3px] ring-offset-white [&_svg]:block [&_svg]:h-full [&_svg]:w-full">
+                <AmenityArt name={a} />
+              </span>
+              <span className="text-[15px] font-semibold leading-snug text-navy-900">{a}</span>
+            </li>
+          ))}
         </ul>
       </div>
     </div>
   );
 }
 
-/** "Indore's next address is yours." — satellite views + amenities, on a retro grid. */
+/** "Indore's next address is yours." — satellite views + amenities, on white. */
 export function LocationSection() {
   const l = site.home.location;
   return (
     <FxScope className="relative isolate overflow-hidden bg-bg">
-      <RetroGrid
-        color={`${tokens.colors['royal-600']}2e`}
-        className="-z-10 [mask-image:linear-gradient(to_bottom,transparent,black_35%,black_70%,transparent)]"
-      />
       <section
         id="location"
         aria-labelledby="location-title"
@@ -230,9 +172,9 @@ export function LocationSection() {
             <p className="eyebrow">{l.eyebrow}</p>
             <h2
               id="location-title"
-              className="mt-4 text-balance font-display text-[clamp(34px,4.6vw,60px)] font-extrabold leading-[1.04] tracking-[-0.03em] text-navy-900"
+              className="mt-4 text-balance font-display text-[clamp(34px,4.6vw,60px)] font-bold leading-[1.04] text-navy-900"
             >
-              {l.h2a} <span className="text-royal-800">{l.h2b}</span>
+              {l.h2a} <span className="text-gold-grad font-serif font-bold">{l.h2b}</span>
             </h2>
             <p className="mx-auto mt-5 max-w-[60ch] text-[17px] leading-relaxed">{l.intro}</p>
           </div>

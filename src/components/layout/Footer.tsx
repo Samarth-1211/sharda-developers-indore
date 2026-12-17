@@ -4,24 +4,26 @@ import { config } from '../../config';
 import { lines, site } from '../../content/site';
 import { projectList } from '../../content/projects';
 import { Img } from '../ui/Img';
+import { GoldDivider, GoldLineArt } from '../ui/GoldOrnament';
 
 export function Footer() {
   const f = site.footer;
-  const headCls = 'text-eyebrow font-semibold uppercase text-gold-400';
-  const linkCls = 'text-white/80 transition-colors hover:text-white';
+  const headCls = 'text-eyebrow font-semibold uppercase text-gold-ink';
+  const linkCls = 'text-ink-600 transition-colors hover:text-navy-950';
   return (
     <footer
       id="contact"
-      className="bg-navy-950 text-white/80 [&_:focus-visible]:outline-white"
+      className="relative overflow-hidden border-t border-gold-400/50 bg-white text-ink-600"
       data-section="footer"
     >
-      <div className="container-content grid gap-12 pb-10 pt-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <GoldLineArt
+        className="absolute -bottom-2 right-0 hidden w-[380px] opacity-25 lg:block"
+        flip
+      />
+      <GoldDivider className="pt-10" />
+      <div className="container-content relative grid gap-12 pb-10 pt-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          <Link
-            to="/"
-            className="inline-block rounded-2xl bg-white px-5 py-3"
-            aria-label="Sharda Developers — home"
-          >
+          <Link to="/" className="inline-block rounded-2xl" aria-label="Sharda Developers — home">
             <Img
               name="sharda-developers-logo"
               alt="Sharda Developers"
@@ -29,10 +31,7 @@ export function Footer() {
               className="h-14 w-auto"
             />
           </Link>
-          <p className="punch mt-6 text-2xl text-white">{lines.brandLine.en}</p>
-          <p lang="hi" className="mt-1 font-hindi text-lg font-medium text-white/70">
-            {lines.trust.hi}
-          </p>
+          <p className="punch text-gold-grad mt-6 text-[28px]">{lines.brandLine.en}</p>
         </div>
 
         <div>
@@ -42,11 +41,11 @@ export function Footer() {
               <li key={p.slug}>
                 <Link
                   to={p.path}
-                  className={`${linkCls} font-display text-base font-bold text-white`}
+                  className={`${linkCls} font-display text-base font-bold text-navy-950`}
                 >
                   {p.name}
                 </Link>
-                <p className="text-sm text-white/65">
+                <p className="text-sm text-ink-500">
                   {p.location} · {site.status[p.status]}
                 </p>
               </li>
@@ -63,7 +62,7 @@ export function Footer() {
                 className={`${linkCls} inline-flex min-h-[44px] items-center gap-2`}
                 data-track="footer"
               >
-                <Phone aria-hidden className="h-4 w-4 text-gold-400" strokeWidth={1.75} />
+                <Phone aria-hidden className="h-4 w-4 text-gold-ink" strokeWidth={1.75} />
                 {config.phone.display}
               </a>
             </li>
@@ -72,12 +71,12 @@ export function Footer() {
                 href={`mailto:${config.email}`}
                 className={`${linkCls} inline-flex min-h-[44px] items-center gap-2 break-all`}
               >
-                <Mail aria-hidden className="h-4 w-4 shrink-0 text-gold-400" strokeWidth={1.75} />
+                <Mail aria-hidden className="h-4 w-4 shrink-0 text-gold-ink" strokeWidth={1.75} />
                 {config.email}
               </a>
             </li>
             <li className="inline-flex items-center gap-2">
-              <MapPin aria-hidden className="h-4 w-4 text-gold-400" strokeWidth={1.75} />
+              <MapPin aria-hidden className="h-4 w-4 text-gold-ink" strokeWidth={1.75} />
               {/* TODO: client to supply the office address. */}
               {site.company.address ?? `${site.company.city}, ${site.company.region}`}
             </li>
@@ -89,20 +88,20 @@ export function Footer() {
           <ul className="mt-5 space-y-4 text-[15px]">
             {projectList.map((p) => (
               <li key={p.slug}>
-                <span className="block text-white">{p.name}</span>
-                <span className="text-sm text-white/65">RERA No. {p.rera}</span>
+                <span className="block text-navy-950">{p.name}</span>
+                <span className="text-sm text-ink-500">RERA No. {p.rera}</span>
               </li>
             ))}
           </ul>
         </div>
       </div>
 
-      <div className="container-content border-t border-white/10 py-8">
-        <p className="max-w-[90ch] text-xs leading-relaxed text-white/60">
-          <span className="font-semibold text-white/75">{f.disclaimerTitle}: </span>
+      <div className="container-content relative border-t border-gold-400/40 py-8">
+        <p className="max-w-[90ch] text-xs leading-relaxed text-ink-500">
+          <span className="font-semibold text-ink-600">{f.disclaimerTitle}: </span>
           {f.disclaimer}
         </p>
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-white/60">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-ink-500">
           <p>
             © <span suppressHydrationWarning>{new Date().getFullYear()}</span> {site.company.name},{' '}
             {site.company.city}. {f.rights}
@@ -110,13 +109,13 @@ export function Footer() {
           <span className="flex items-center gap-5">
             <Link
               to="/about-us"
-              className="inline-flex min-h-[44px] items-center text-white/75 underline-offset-4 hover:text-white hover:underline"
+              className="inline-flex min-h-[44px] items-center text-ink-600 underline-offset-4 hover:text-navy-950 hover:underline"
             >
               {f.about}
             </Link>
             <Link
               to="/privacy-policy"
-              className="inline-flex min-h-[44px] items-center text-white/75 underline-offset-4 hover:text-white hover:underline"
+              className="inline-flex min-h-[44px] items-center text-ink-600 underline-offset-4 hover:text-navy-950 hover:underline"
             >
               {f.privacy}
             </Link>

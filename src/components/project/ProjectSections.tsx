@@ -20,7 +20,7 @@ import { lines } from '../../content/site';
 import type { LandmarkIcon, Project } from '../../content/projects';
 import { Img } from '../ui/Img';
 import { ButtonLink } from '../ui/Button';
-import { Eyebrow, HindiLine, Punch, ReraChip, StatusChip } from '../ui/primitives';
+import { Eyebrow, Punch, ReraChip, StatusChip } from '../ui/primitives';
 import { cx } from '../../lib/cx';
 import { Showcase } from './Showcase';
 import { PROJECT_TONE } from './tone';
@@ -43,8 +43,7 @@ function Heading({
     <div data-reveal>
       <Eyebrow>{eyebrow}</Eyebrow>
       <h2 id={id} className="mt-3 text-h2 font-extrabold">
-        {title}{' '}
-        {accent && <span className="font-serif font-semibold italic text-green-700">{accent}</span>}
+        {title} {accent && <span className="font-serif font-bold text-green-700">{accent}</span>}
       </h2>
     </div>
   );
@@ -106,10 +105,7 @@ export function ProjectHero({ project }: { project: Project }) {
           >
             {project.h1a}{' '}
             <span
-              className={cx(
-                'fx-gradient-text font-serif font-semibold italic tracking-normal',
-                tone.accent,
-              )}
+              className={cx('fx-gradient-text font-serif font-bold tracking-normal', tone.accent)}
               style={GRADIENT[project.slug]}
             >
               {project.h1b}
@@ -120,7 +116,6 @@ export function ProjectHero({ project }: { project: Project }) {
           </p>
           <div className="intro" style={d(0.6)}>
             <Punch className="mt-5 text-punch text-gold-ink">{lines[project.signoff].en}</Punch>
-            <HindiLine k={project.line} className="mt-1 text-navy-700" />
           </div>
           <div className="intro mt-8 flex flex-wrap gap-3" style={d(0.8)}>
             <ButtonLink href={config.phone.href} variant={tone.btn} track="project-hero">
@@ -276,9 +271,7 @@ export function GallerySection({ project }: { project: Project }) {
             <p className="eyebrow text-gold-400">Gallery · {project.gallery.length} views</p>
             <h2 id="gallery-title" className="mt-3 text-h2 font-extrabold text-white">
               {project.name},{' '}
-              <span className="font-serif font-semibold italic tracking-normal text-gold-400">
-                up close.
-              </span>
+              <span className="font-serif font-bold tracking-normal text-gold-400">up close.</span>
             </h2>
           </div>
           <p className="max-w-[46ch] text-[16px] leading-relaxed text-white/75">

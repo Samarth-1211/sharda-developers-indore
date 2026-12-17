@@ -1,54 +1,45 @@
 /**
  * All site copy, in one place, so the client's copy deck maps 1:1.
  *
- * Locales: v1 ships English (`en`). The punchline table below already carries the
- * client-approved Hindi; a full `hi` locale can be added by creating another object
- * that satisfies `SiteCopy` and registering it in `locales`.
+ * Locales: the site is English only (`en`). Another locale can be added by creating an
+ * object that satisfies `SiteCopy` and registering it in `locales`.
  *
  * Rules: never invent numbers, never write "best / No. 1 / guaranteed returns".
  */
 
 export type Locale = 'en' | 'hi';
-export interface Bilingual {
+export interface BrandLine {
   en: string;
-  hi: string;
 }
 
 /** Client-approved brand lines + emotional support lines (use verbatim). */
 export const lines = {
-  brandPromise: { en: 'Your dream home starts here.', hi: 'आपके सपनों का घर, यहीं से शुरू।' },
-  brandLine: { en: 'Where luxury meets nature.', hi: 'जहाँ लग्ज़री और कुदरत साथ चलें।' },
-  paradiseLine: { en: 'Where connectivity meets calm.', hi: 'शहर से जुड़ाव, मन को सुकून।' },
-  paradiseSignoff: { en: 'Live where life feels better.', hi: 'जहाँ ज़िंदगी और भी बेहतर लगे।' },
-  greensLine: { en: 'Where growth meets greenery.', hi: 'तरक्की भी, हरियाली भी।' },
+  brandPromise: { en: 'Your dream home starts here.' },
+  brandLine: { en: 'Where luxury meets nature.' },
+  paradiseLine: { en: 'Where connectivity meets calm.' },
+  paradiseSignoff: { en: 'Live where life feels better.' },
+  greensLine: { en: 'Where growth meets greenery.' },
   withYou: {
     en: "From your first visit to your housewarming, we're with you.",
-    hi: 'पहली मुलाक़ात से गृहप्रवेश तक, हम आपके साथ हैं।',
   },
   callAway: {
     en: "Whatever your question, we're just a call away.",
-    hi: 'सवाल कोई भी हो, हम बस एक कॉल दूर हैं।',
   },
-  trust: { en: 'Your trust is our foundation.', hi: 'आपका भरोसा, हमारी नींव।' },
-  legacy: { en: "Today's plot. Tomorrow's legacy.", hi: 'आज का प्लॉट, कल की विरासत।' },
+  trust: { en: 'Your trust is our foundation.' },
+  legacy: { en: "Today's plot. Tomorrow's legacy." },
   growingIndore: {
     en: 'Grow with Indore, on the corridor shaping its future.',
-    // Not displayed: Hindi needs client approval (no machine translation on the site).
-    hi: '',
   },
   diya: {
     en: 'Every Diwali diya, now in your own courtyard.',
-    hi: 'हर दिवाली का दीया, अब अपने आँगन में।',
   },
   weekend: {
     en: 'Come this weekend and choose your plot yourself.',
-    hi: 'इस वीकेंड आइए, अपना प्लॉट खुद चुनिए।',
   },
   thanks: {
     en: "Your journey home has begun. We'll call you soon.",
-    hi: 'आपके घर का सफ़र शुरू हो चुका है। हम जल्द ही आपको कॉल करेंगे।',
   },
-} as const satisfies Record<string, Bilingual>;
+} as const satisfies Record<string, BrandLine>;
 
 export type LineKey = keyof typeof lines;
 
@@ -63,13 +54,10 @@ const en = {
   },
   nav: {
     skip: 'Skip to content',
-    links: [
-      { label: 'About us', to: '/about-us' },
-      { label: 'Sharda Paradise', to: '/sharda-paradise' },
-      { label: 'Sharda Greens', to: '/sharda-greens' },
-      { label: 'Location', to: '/#location' },
-      { label: 'Contact', to: '/#visit' },
-    ],
+    links: [{ label: 'About us', to: '/about-us' }],
+    projects: 'Projects',
+    viewProject: 'View project',
+    status: { ongoing: 'Now booking', completed: 'Delivered' },
     allProjects: 'All projects',
     book: 'Book a site visit',
     bookShort: 'Book visit',
@@ -91,7 +79,6 @@ const en = {
         lead: string;
         accent: string;
       },
-      hindi: 'जहाँ ख़्वाबों को उनकी छत मिलती है।',
       captions: {
         paradise: {
           line: 'Where connectivity meets calm',
@@ -122,11 +109,38 @@ const en = {
     ],
     about: {
       eyebrow: 'About us',
-      h2a: 'Built on trust.',
-      h2b: 'Kept by our word.',
+      title: 'Sharda Developers',
+      sublineA: 'Built on trust.',
+      sublineB: 'True to our word.',
       body: 'Since 2021, Indore families have trusted Sharda Developers with the biggest decision of their lives. We repay that trust with clear paperwork, honest pricing and a promise kept at every step.',
-      values: ['Transparent dealings', 'RERA-registered', 'Promises kept'],
-      more: 'More about us',
+      story: 'Know our story',
+    },
+    /** Diamond row (after the gold band). Facts only, from the About copy. */
+    pillars: {
+      title: 'What we stand for',
+      items: [
+        'RERA-registered',
+        'Clear paperwork',
+        'Honest pricing',
+        'On the highway',
+        'Promises kept',
+      ],
+    },
+    /** Silk + glass-card trust section. Every number is a real project fact. */
+    trust: {
+      eyebrow: 'Why Sharda',
+      cards: [
+        { big: '2021', text: 'Building homes for Indore families since 2021.' },
+        {
+          title: 'RERA-registered',
+          text: 'Sharda Paradise P-IND-26-6360 · Sharda Greens P-IND-23-4395.',
+        },
+        {
+          big: '15',
+          text: 'amenities at Sharda Paradise, from the grand gate to a secured campus.',
+        },
+      ],
+      book: 'Book a site visit',
     },
     projects: {
       eyebrow: 'Our projects',
@@ -136,6 +150,9 @@ const en = {
         'Two RERA-registered colonies on the Indore–Ahmedabad Highway corridor, each planned around open green spaces. Choose the one that fits your family.',
       explore: 'Explore',
       book: 'Book a visit',
+      /** Phones: short heading over the two compact cards. */
+      titleShort: 'Our projects',
+      viewMore: 'View more',
     },
     life: {
       eyebrow: 'Life at Sharda',
@@ -148,7 +165,6 @@ const en = {
       eyebrow: 'Sharda Paradise on film',
       h2a: 'See it',
       h2b: 'before you visit.',
-      intro: 'जहाँ ख़ुशियों को अपना आँगन मिलता है।',
       watch: 'Watch',
       book: 'Book a site visit',
       items: [
@@ -202,6 +218,7 @@ const en = {
     },
     visit: {
       eyebrow: 'Book a site visit',
+      ribbon: 'Free visit',
       h2a: 'Home,',
       h2b: 'the way it should be.',
       body: 'Book a free site visit. Walk the gate, the roads and the gardens yourself, then pick your plot.',
@@ -226,6 +243,9 @@ const en = {
     submit: 'Book my site visit',
     sending: 'Sending…',
     note: "We'll call you back to confirm a time.",
+    brochureTitle: 'Get the brochure',
+    brochureSubmit: 'Get the brochure on WhatsApp',
+    brochureNote: "We'll send the brochure to you on WhatsApp.",
     errors: {
       nameMin: 'Please enter your name (at least 2 letters).',
       nameMax: 'Please keep your name under 60 characters.',

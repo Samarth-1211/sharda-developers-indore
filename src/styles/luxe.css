@@ -1,0 +1,357 @@
+/*
+ * Luxe decorative sections (Luxe.tsx): brushed-gold band, diamond row, silk trust section,
+ * and the gold "Free visit" ribbon on the site-visit form. Original CSS/SVG only.
+ */
+
+/* ------------------------------------------------------------ Gold band */
+.lx-band {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(34px, 5vw, 58px) 20px;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.09) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(90 62 8 / 0.05) 0 2px, transparent 2px 7px),
+    linear-gradient(
+      100deg,
+      #b08932 0%,
+      #e6cf94 20%,
+      #c9a24a 42%,
+      #f0dfae 60%,
+      #bf9a44 82%,
+      #dcc07a 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    inset 0 -1px 0 rgb(90 62 8 / 0.25);
+  text-align: center;
+  clip-path: polygon(0 10%, 100% 0, 100% 90%, 0 100%);
+}
+.lx-band__sheen {
+  position: absolute;
+  inset: 0 auto 0 -40%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.45), transparent);
+  pointer-events: none;
+}
+.motion-ok .lx-band__sheen {
+  animation: lx-sheen 6s ease-in-out infinite;
+}
+@keyframes lx-sheen {
+  0%,
+  35% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+.lx-band__text {
+  position: relative;
+  margin: 0;
+  color: #fff;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(30px, 4.2vw, 58px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-shadow:
+    0 1px 0 rgb(90 62 8 / 0.35),
+    0 6px 22px rgb(90 62 8 / 0.35);
+}
+
+/* ---------------------------------------------------------- Diamond row */
+.lx-pillars {
+  padding: clamp(64px, 8vw, 104px) 20px clamp(56px, 7vw, 96px);
+  background: #fff;
+  text-align: center;
+}
+.lx-pillars__title {
+  margin: 0;
+  color: #8a6516;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+.lx-pillars__list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1080px;
+  margin: 44px auto 0;
+  padding: 0;
+  list-style: none;
+}
+.lx-pillars__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: #141414;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.lx-diamond {
+  width: 84px;
+  height: 84px;
+  overflow: visible;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.lx-pillars__item:hover .lx-diamond {
+  transform: translateY(-4px);
+}
+.lx-diamond__rays path {
+  fill: none;
+  stroke: #dcc07a;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.lx-diamond__gem path {
+  fill: none;
+  stroke: #b8913a;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.lx-diamond__gem path:first-child {
+  fill: rgb(243 230 196 / 0.45);
+}
+@media (max-width: 767px) {
+  .lx-pillars__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 34px;
+  }
+  .lx-pillars__item:last-child {
+    grid-column: 1 / -1;
+  }
+  .lx-pillars__item {
+    font-size: 20px;
+  }
+  .lx-diamond {
+    width: 68px;
+    height: 68px;
+  }
+}
+
+/* ------------------------------------------------------- Silk + glass cards */
+.lx-trust {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(72px, 9vw, 120px) 20px clamp(64px, 8vw, 110px);
+  background: #fff;
+  text-align: center;
+}
+.lx-silk {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.lx-thread {
+  fill: none;
+}
+.lx-thread--light {
+  stroke: #fff;
+  stroke-opacity: 0.9;
+  stroke-width: 1.4;
+}
+.lx-thread--gold {
+  stroke: #c9a24a;
+  stroke-opacity: 0.45;
+  stroke-width: 1;
+}
+.lx-trust__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.lx-trust__pill {
+  margin: 0;
+  padding: 8px 22px;
+  border: 1px solid rgb(184 145 58 / 0.6);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.6);
+  color: #8a6516;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+.lx-trust__title {
+  margin: 20px 0 0;
+  color: #141414;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(38px, 5vw, 68px);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.lx-trust__sub {
+  margin: 14px 0 0;
+  color: #3b3b3b;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.lx-trust__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  margin-top: 28px;
+  padding: 0 28px;
+  border: 1px solid rgb(184 145 58 / 0.5);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.85);
+  box-shadow: 0 12px 30px rgb(164 122 34 / 0.16);
+  color: #2b2418;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+.lx-trust__cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgb(164 122 34 / 0.26);
+}
+.lx-trust__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  margin: clamp(48px, 7vw, 96px) 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.lx-card {
+  padding: 28px 28px 30px;
+  border: 1px solid rgb(255 255 255 / 0.9);
+  border-radius: 18px;
+  background: rgb(255 255 255 / 0.62);
+  box-shadow:
+    0 18px 44px rgb(138 106 34 / 0.12),
+    inset 0 0 0 1px rgb(201 162 74 / 0.22);
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+}
+.lx-card p {
+  margin: 10px 0 0;
+  color: #3b3b3b;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.lx-card__big {
+  display: block;
+  font-variant-numeric: lining-nums;
+  color: #8a6516;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1;
+}
+.lx-card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #141414;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.lx-card__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(115deg, #a9832f 0%, #d4b05e 50%, #f2dd9c 100%);
+  color: #1c1406;
+}
+@media (max-width: 767px) {
+  .lx-trust__cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ------------------------------------------------- "Free visit" ribbon */
+.lx-ribbon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  width: 128px;
+  height: 128px;
+  overflow: hidden;
+  border-top-right-radius: 24px;
+  pointer-events: none;
+}
+.lx-ribbon span {
+  position: absolute;
+  top: 26px;
+  right: -40px;
+  width: 170px;
+  padding: 7px 0;
+  background: linear-gradient(100deg, #a9832f 0%, #d4b05e 40%, #f2dd9c 60%, #c9a24a 100%);
+  box-shadow: 0 6px 14px rgb(138 106 34 / 0.3);
+  color: #1c1406;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-transform: uppercase;
+  transform: rotate(45deg);
+}
+
+/* silk gradient stops (Luxe.tsx) */
+.lx-s1 {
+  stop-color: #fff;
+  stop-opacity: 0;
+}
+.lx-s2 {
+  stop-color: #f3e3b8;
+  stop-opacity: 0.55;
+}
+.lx-s3 {
+  stop-color: #d9b866;
+  stop-opacity: 0.75;
+}
+.lx-s4 {
+  stop-color: #f6ead0;
+  stop-opacity: 0.4;
+}
+.lx-s5 {
+  stop-color: #fff;
+  stop-opacity: 0;
+}
+.lx-s6 {
+  stop-color: #efdcab;
+  stop-opacity: 0.45;
+}
+.lx-s7 {
+  stop-color: #c9a24a;
+  stop-opacity: 0.55;
+}
+.lx-s8 {
+  stop-color: #e9d39a;
+  stop-opacity: 0;
+}
+.lx-s9 {
+  stop-color: #fff8e6;
+}
+.lx-s10 {
+  stop-color: #e9d39a;
+  stop-opacity: 0;
+}

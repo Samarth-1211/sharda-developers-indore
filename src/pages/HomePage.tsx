@@ -8,10 +8,11 @@ import { LocationSection } from '../components/home/LocationSection';
 import { Faq, Testimonials } from '../components/home/Extras';
 import { VisitSection } from '../components/form/VisitSection';
 import { Deferred } from '../components/layout/Deferred';
+import { GoldBand, Pillars, TrustSilk } from '../components/home/Luxe';
 
 /**
- * Home: hero (split: headline + project panels) → about (blue band) → projects (neon cards)
- * → life (sparkles, amenity arc) → films (reel wall) → location (retro grid) → visit (waves).
+ * Home: hero (film) → about (gold gate) → projects → gold band + diamond row → life (amenity
+ * arc) → films → silk trust cards → location → visit (pencil sketches + "Free visit" ribbon).
  */
 export function HomePage() {
   return (
@@ -30,10 +31,17 @@ export function HomePage() {
         <ProjectsShowcase />
       </Deferred>
       <Deferred>
+        <GoldBand />
+        <Pillars />
+      </Deferred>
+      <Deferred>
         <AmenityArc />
       </Deferred>
       <Deferred>
         <FilmReel />
+      </Deferred>
+      <Deferred>
+        <TrustSilk />
       </Deferred>
       <Deferred>
         <LocationSection />

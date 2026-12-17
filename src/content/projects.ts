@@ -27,6 +27,51 @@ export interface GalleryItem {
 
 export type LandmarkIcon = 'plane' | 'highway' | 'corridor' | 'road' | 'school' | 'office';
 
+/** Icons used by the project page's route strip and "What's around you" cards. */
+export type PlaceIcon = LandmarkIcon | 'home' | 'temple' | 'factory';
+
+export interface PhotoItem {
+  image: ImageName;
+  alt: string;
+}
+
+/**
+ * Content for the project landing page (hero banner → intro → amenities → location &
+ * connectivity → live view → gallery → map). Only client-supplied facts: brochure,
+ * site plan, project videos (media-src/) and the landmarks above.
+ */
+export interface ProjectLanding {
+  /** Hero banner photo, behind the project logo. No signboard in it: the logo carries the name. */
+  banner: ImageName;
+  /** Project logo for the hero, without a tagline (shown in white over the banner). */
+  heroLogo: ImageName;
+  /** Picture beside the intro text. */
+  introImage: PhotoItem;
+  /** Leaf-bullet facts under the intro text. */
+  bullets: string[];
+  /** Amenities carousel (renders). */
+  amenityPhotos: PhotoItem[];
+  connectivity: {
+    /** Heading: `titleA` + bold gold `titleEm` + `titleB`. */
+    titleA: string;
+    titleEm: string;
+    titleB: string;
+    sub: string;
+    routeTitle: string;
+    routeTag: string;
+    /** Four stops along the dashed road; the first is the project. */
+    stops: { label: string; meta: string; icon: PlaceIcon }[];
+    routeCards: { title: string; body: string }[];
+    aroundSub: string;
+    around: { category: string; name: string; distance: string; body: string; icon: PlaceIcon }[];
+    note: string;
+  };
+  /** Real photos of the site (not renders). `null` hides the section until supplied. */
+  liveView: PhotoItem[] | null;
+  /** Keyless Google Maps embed (road map) for the full-width map. */
+  mapEmbed: string;
+}
+
 export interface Project {
   slug: ProjectSlug;
   path: string;
@@ -79,6 +124,7 @@ export interface Project {
   /** Short line under the location on the hero cards. */
   heroLine: string;
   seo: { title: string; description: string; og: string };
+  landing: ProjectLanding;
 }
 
 export const projects: Record<ProjectSlug, Project> = {
@@ -268,6 +314,107 @@ export const projects: Record<ProjectSlug, Project> = {
       description:
         'Premium residential plots of 700–1,000 sq ft on the Indore–Ahmedabad Highway, 10 min from the airport. 15 amenities. Book a free site visit.',
       og: '/og-paradise.jpg',
+    },
+    landing: {
+      banner: 'p-jacaranda-walk',
+      heroLogo: 'sharda-paradise-wordmark',
+      introImage: {
+        image: 'p-gate-sunset',
+        alt: 'Sharda Paradise entrance gate on the Indore–Ahmedabad Highway in the evening glow',
+      },
+      bullets: [
+        'Residential plots from 700 to 1,000 sq ft',
+        'Wide CC roads, underground electric line & drainage',
+        'RERA registered · P-IND-26-6360',
+      ],
+      amenityPhotos: [
+        { image: 'p-lawn-gym', alt: 'Curved garden with stepping stones and open-gym equipment' },
+        { image: 'p-kids-play', alt: "Colourful children's play area with swings" },
+        { image: 'p-sports-court', alt: 'Sports court ringed by a red jogging track' },
+        { image: 'p-pergola', alt: 'Pergola beside a reflecting water feature and lawn' },
+        {
+          image: 'p-jacaranda-walk',
+          alt: 'Stepping-stone path through a lawn lined with jacarandas',
+        },
+        { image: 'p-pergola-court', alt: 'Timber pergola over a paved court with seating' },
+      ],
+      connectivity: {
+        titleA: 'Set in calm,',
+        titleEm: 'connected',
+        titleB: 'to everything you need',
+        sub: 'Sharda Paradise sits on the Indore–Ahmedabad Highway in Navdapanth, about 10 minutes from the airport and alongside the upcoming 75 m Economic Corridor.',
+        routeTitle: 'Highway & Airport Access',
+        routeTag: 'Navdapanth, Indore',
+        stops: [
+          { label: 'Sharda Paradise', meta: 'Navdapanth, Indore', icon: 'home' },
+          { label: 'Indore–Ahmedabad Highway', meta: 'Entrance on the highway', icon: 'highway' },
+          { label: '75 m Economic Corridor', meta: 'Upcoming, alongside', icon: 'corridor' },
+          { label: 'Indore Airport', meta: 'About 10 minutes away', icon: 'plane' },
+        ],
+        routeCards: [
+          {
+            title: 'Indore–Ahmedabad Highway',
+            body: 'The project entrance opens straight onto the Indore–Ahmedabad Highway, so the city, the airport and onward travel are an easy drive away.',
+          },
+          {
+            title: '75 m Economic Corridor',
+            body: 'The upcoming 75 m Economic Corridor runs alongside the project, with a 45 m road close by: a growth path that keeps Navdapanth well connected.',
+          },
+        ],
+        aroundSub: 'Everyday places and workplaces close to the project.',
+        around: [
+          {
+            category: 'Airport',
+            name: 'Devi Ahilya Holkar Airport',
+            distance: '≈ 10 min',
+            body: 'Indore’s airport, about ten minutes from the project gate.',
+            icon: 'plane',
+          },
+          {
+            category: 'Workplace',
+            name: 'Sinhasa IT Park',
+            // From the client's project film (map: "2 MIN").
+            distance: '≈ 2 min',
+            body: 'IT offices in the neighbourhood, a short drive from home.',
+            icon: 'office',
+          },
+          {
+            category: 'School',
+            name: 'DPS School',
+            distance: 'Nearby',
+            body: 'A well-known school in the project’s neighbourhood.',
+            icon: 'school',
+          },
+          {
+            category: 'Corridor',
+            name: '75 m Economic Corridor',
+            distance: 'Alongside',
+            body: 'Upcoming corridor running right alongside the project.',
+            icon: 'corridor',
+          },
+          {
+            category: 'Road',
+            name: '45 m Road',
+            distance: 'Close by',
+            body: 'A wide 45 m road close to the project for city-wide travel.',
+            icon: 'road',
+          },
+        ],
+        note: 'Travel times are approximate and depend on traffic and the exact plot location within the project. The 75 m Economic Corridor is an upcoming project.',
+      },
+      // Real drone footage of the site, from the client's project films (media-src/).
+      liveView: [
+        {
+          image: 'p-site-aerial-wide',
+          alt: 'Drone view across the plotted layout of Sharda Paradise',
+        },
+        { image: 'p-site-cc-road', alt: 'Newly laid cement concrete road inside Sharda Paradise' },
+        { image: 'p-site-aerial-tank', alt: 'Water tank under construction beside the plot rows' },
+        { image: 'p-site-road-dusk', alt: 'Main CC road of Sharda Paradise at sunset' },
+        { image: 'p-site-boundary', alt: 'Boundary wall and road work at Sharda Paradise' },
+        { image: 'p-site-aerial-rows', alt: 'Drone view of plot rows and internal roads' },
+      ],
+      mapEmbed: 'https://maps.google.com/maps?q=22.692605,75.770777&z=15&output=embed',
     },
   },
   greens: {
@@ -464,6 +611,79 @@ export const projects: Record<ProjectSlug, Project> = {
       description:
         'Garden-centric residential colony in Betma, near the Indore–Ahmedabad National Highway and Pithampur Sector 7. Book a free site visit.',
       og: '/og-greens.jpg',
+    },
+    landing: {
+      banner: 'g-aerial-garden',
+      heroLogo: 'sharda-greens-logo',
+      introImage: {
+        image: 'g-boulevard',
+        alt: 'Central garden strip along the Sharda Greens boulevard, lit at night',
+      },
+      bullets: [
+        'Residential plots from 390 to 2,000 sq ft',
+        'Wide CC roads, underground drainage & street lights',
+        'RERA registered · P-IND-23-4395',
+      ],
+      amenityPhotos: [
+        { image: 'g-gazebo', alt: 'Lit gazebo with residents relaxing in the evening' },
+        { image: 'g-circle-garden', alt: 'Circular garden with a walking path and gazebo' },
+        { image: 'g-pavilion', alt: 'Garden pavilion with Sharda Greens signage' },
+        { image: 'g-sculpture', alt: 'Sculpture and seating court beside a garden pavilion' },
+        { image: 'g-aerial-gazebo', alt: 'Central gazebo garden between the plot rows' },
+      ],
+      connectivity: {
+        titleA: 'Wrapped in green,',
+        titleEm: 'connected',
+        titleB: 'to what matters',
+        sub: 'Sharda Greens is in Betma, Indore, opposite Betma Sahib Gurudwara: near the Indore–Ahmedabad National Highway and Pithampur Sector 7.',
+        routeTitle: 'Highway & Industrial Access',
+        routeTag: 'Betma, Indore',
+        stops: [
+          { label: 'Sharda Greens', meta: 'Betma, Indore', icon: 'home' },
+          { label: 'Betma Sahib Gurudwara', meta: 'Opposite the project', icon: 'temple' },
+          { label: 'Indore–Ahmedabad NH', meta: 'Close by', icon: 'highway' },
+          { label: 'Pithampur Sector 7', meta: 'Nearby', icon: 'factory' },
+        ],
+        routeCards: [
+          {
+            title: 'Indore–Ahmedabad National Highway',
+            body: 'Sharda Greens is near the Indore–Ahmedabad National Highway, keeping Indore city and onward travel within easy reach.',
+          },
+          {
+            title: 'Pithampur Sector 7',
+            body: 'Close to Pithampur Sector 7, one of the region’s main industrial areas: convenient for families who work there.',
+          },
+        ],
+        aroundSub: 'Landmarks close to the project.',
+        around: [
+          {
+            category: 'Landmark',
+            name: 'Betma Sahib Gurudwara',
+            distance: 'Opposite',
+            body: 'The project stands opposite Betma Sahib Gurudwara.',
+            icon: 'temple',
+          },
+          {
+            category: 'Highway',
+            name: 'Indore–Ahmedabad NH',
+            distance: 'Close by',
+            body: 'The national highway link to Indore city and beyond.',
+            icon: 'highway',
+          },
+          {
+            category: 'Workplace',
+            name: 'Pithampur Sector 7',
+            distance: 'Nearby',
+            body: 'A major industrial area close to the colony.',
+            icon: 'factory',
+          },
+        ],
+        note: 'Locations are approximate and may vary slightly depending on the exact plot location within the project.',
+      },
+      // TODO: client to supply real site photos of the delivered colony.
+      liveView: null,
+      mapEmbed:
+        'https://maps.google.com/maps?q=Sharda%20Greens%2C%20Betma%20Sahib%20Gurudwara%2C%20Betma%2C%20Indore&z=15&output=embed',
     },
   },
 };

@@ -1,0 +1,582 @@
+/*
+ * Home "About us" section (AboutBand.tsx + AboutArt.tsx), right after the hero.
+ * Pure white background. A detailed gold gate (triple-line arch, stonework ticks, beads,
+ * flourished keystone, fluted pillars with two-tier caps and lanterns) frames the centred
+ * story; detailed gold towers and trees stand in the bottom corners. Desktop reference: 1440px.
+ */
+.ab {
+  --ab-gold-text: #8a6516;
+  --ab-gold: #b8913a;
+  --ab-gold-deep: #9a7426;
+  --ab-gold-light: #dcc07a;
+  --ab-gold-soft: #e6d3a3;
+  --ab-win: #e2c987;
+  --ab-body: #3a3326;
+  --ab-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* gate geometry */
+  --ab-gate-x: 15.3%;
+  --ab-gate-top: 96px;
+  --ab-arch-h: 175px;
+  --ab-pillar-w: 56px;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 820px;
+  padding: 182px 20px 150px;
+  background: #fff;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* ---------------------------------------------------------------- Gate art */
+.ab__gate {
+  position: absolute;
+  inset: var(--ab-gate-top) var(--ab-gate-x) 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.ab__arch {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: var(--ab-arch-h);
+  overflow: visible;
+}
+.ab__arch path,
+.ab__arch line {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+}
+.ab-arch-outer {
+  stroke: url(#ab-arch-grad);
+  stroke-width: 2.6;
+}
+.ab-arch-band {
+  stroke: url(#ab-arch-grad);
+  stroke-width: 1.2;
+}
+.ab-arch-ticks line {
+  stroke: var(--ab-gold);
+  stroke-width: 1;
+  opacity: 0.75;
+}
+.ab-arch-inner {
+  stroke: var(--ab-gold);
+  stroke-width: 1;
+  opacity: 0.85;
+}
+.ab-arch-beads {
+  stroke: var(--ab-gold-light);
+  stroke-width: 2.4;
+  stroke-dasharray: 0 9;
+}
+.ab-stop-deep {
+  stop-color: var(--ab-gold-deep);
+}
+.ab-stop-light {
+  stop-color: var(--ab-gold-light);
+}
+
+/* keystone with flourishes at the crown */
+.ab__keystone {
+  position: absolute;
+  top: calc(var(--ab-arch-h) * 6 / 175);
+  left: 50%;
+  width: 160px;
+  height: 44px;
+  overflow: visible;
+  transform: translate(-50%, -50%);
+}
+.ab-key-line path {
+  fill: none;
+  stroke: var(--ab-gold);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+.ab-key-line path:nth-child(n + 3) {
+  fill: rgb(220 192 122 / 0.35);
+}
+.ab-key-dot,
+.ab-key-core {
+  fill: var(--ab-gold);
+}
+.ab-key-outer {
+  fill: #fff;
+  stroke: var(--ab-gold);
+  stroke-width: 1.5;
+}
+.ab-key-inner {
+  fill: var(--ab-gold-light);
+  stroke: var(--ab-gold-deep);
+  stroke-width: 1;
+}
+.ab-key-core {
+  fill: #fff;
+}
+
+/* pillars: two-tier cap with medallion, lantern, fluted shaft fading into the floor */
+.ab__pillar {
+  position: absolute;
+  top: calc(var(--ab-arch-h) * 0.9);
+  bottom: 0;
+  width: var(--ab-pillar-w);
+}
+.ab__pillar--left {
+  left: 0;
+}
+.ab__pillar--right {
+  right: 0;
+}
+.ab__lantern {
+  position: absolute;
+  bottom: calc(100% + 26px);
+  left: 50%;
+  width: 26px;
+  height: auto;
+  transform: translateX(-50%);
+}
+.ab-lantern-line > * {
+  fill: #fff;
+  stroke: var(--ab-gold);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.ab-lantern-line path:first-child,
+.ab-lantern-line rect + path {
+  fill: none;
+}
+.ab-lantern-glow {
+  fill: rgb(226 201 135 / 0.45);
+}
+.ab__capital {
+  position: absolute;
+  bottom: 100%;
+  left: -9px;
+  right: -9px;
+  height: 26px;
+}
+.ab__capital-top {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 10px;
+  border: 1.5px solid var(--ab-gold);
+  background: #fff;
+}
+.ab__capital-mid {
+  position: absolute;
+  inset: 10px 5px 0;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--ab-gold);
+  border-top: 0;
+  background: #fff;
+}
+.ab__medallion {
+  width: 6px;
+  height: 6px;
+  background: var(--ab-gold);
+  transform: rotate(45deg);
+}
+.ab__shaft {
+  position: absolute;
+  inset: 0;
+  border-right: 1.5px solid var(--ab-gold);
+  border-left: 1.5px solid var(--ab-gold);
+  background:
+    /* inner flutes */
+    linear-gradient(var(--ab-gold-soft), var(--ab-gold-soft)) 5px 0 / 1px 100% no-repeat,
+    linear-gradient(var(--ab-gold-soft), var(--ab-gold-soft)) calc(100% - 5px) 0 / 1px 100%
+      no-repeat,
+    /* courses */
+    repeating-linear-gradient(to bottom, transparent 0 12px, var(--ab-gold) 12px 13.25px) center /
+      calc(100% - 22px) 100% no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 98%);
+}
+
+/* corner towers (sized to the space outside the gate) */
+.ab__towers {
+  position: absolute;
+  bottom: 0;
+  z-index: 0;
+  width: calc(var(--ab-gate-x) - 16px);
+  max-width: 230px;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+}
+.ab__towers--left {
+  left: 8px;
+}
+.ab__towers--right {
+  right: 8px;
+  transform: scaleX(-1);
+}
+.ab-tower > * {
+  fill: #fff;
+  stroke: var(--ab-gold);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.ab-tower path {
+  fill: none;
+}
+.ab-win {
+  fill: var(--ab-win);
+}
+.ab-win--off {
+  fill: #fff;
+  stroke: var(--ab-gold-soft);
+  stroke-width: 1;
+}
+.ab-floor {
+  stroke: var(--ab-gold-soft);
+  stroke-width: 1;
+}
+.ab-tree circle {
+  fill: rgb(255 255 255 / 0.92);
+  stroke: var(--ab-gold);
+  stroke-width: 1.4;
+}
+.ab-tree path {
+  fill: none;
+  stroke: var(--ab-gold);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+.ab-ground {
+  stroke: var(--ab-gold);
+  stroke-width: 1.5;
+}
+
+/* ------------------------------------------------------------------- Content */
+.ab__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(760px, 100%);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.ab__label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--ab-gold-text);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+.ab__label-line {
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ab-gold));
+}
+.ab__label-line--out {
+  background: linear-gradient(90deg, var(--ab-gold), transparent);
+}
+.ab__label-dia {
+  display: block;
+  width: 5px;
+  height: 5px;
+  background: var(--ab-gold);
+  transform: rotate(45deg);
+}
+/* the letter-spacing leaves a gap after the last letter; balance it */
+.ab__label-dia:nth-of-type(3) {
+  margin-left: -0.32em;
+}
+
+/* gold foil text */
+.ab__title,
+.ab__subline {
+  color: var(--ab-gold-text);
+  background-image: linear-gradient(100deg, #5a3e08 0%, #b8892e 50%, #5a3e08 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .ab__title,
+  .ab__subline {
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+.ab__title {
+  margin: 26px 0 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(44px, 5.6vw, 80px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+}
+.ab__subline {
+  margin: 12px 0 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(26px, 3vw, 42px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.ab__subline em {
+  font-style: normal;
+}
+
+/* line · ◆◆◆ · line */
+.ab__ornament {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+.ab-orn-line {
+  display: block;
+  width: 72px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ab-gold));
+}
+.ab-orn-line--out {
+  background: linear-gradient(90deg, var(--ab-gold), transparent);
+}
+.ab-orn-dia {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border: 1.2px solid var(--ab-gold);
+  background: var(--ab-gold-light);
+  transform: rotate(45deg);
+}
+.ab-orn-dia--sm {
+  width: 5px;
+  height: 5px;
+  border: 0;
+  background: var(--ab-gold);
+}
+
+.ab__body {
+  max-width: 620px;
+  margin: 24px 0 0;
+  color: var(--ab-body);
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+.ab__story {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 52px;
+  margin-top: 36px;
+  padding: 0 30px;
+  border-radius: 999px;
+  background: linear-gradient(100deg, #e9d39a 0%, #c9a24a 55%, #e2c677 100%);
+  box-shadow:
+    0 12px 30px rgb(164 122 34 / 0.22),
+    inset 0 0 0 1px rgb(255 255 255 / 0.35);
+  color: #2b2418;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+.ab__story:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 36px rgb(164 122 34 / 0.32),
+    inset 0 0 0 1px rgb(255 255 255 / 0.35);
+}
+.ab__story-arrow {
+  width: 18px;
+  height: 18px;
+  transition: transform 200ms ease;
+}
+.ab__story:hover .ab__story-arrow {
+  transform: translateX(4px);
+}
+.ab .ab__story:focus-visible {
+  outline: 2px solid #b8892e;
+  outline-offset: 4px;
+}
+
+/* --------------------------------------------------------------- Responsive */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .ab {
+    --ab-gate-x: 12%;
+  }
+  .ab__content {
+    width: min(660px, 100%);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .ab {
+    --ab-gate-x: 6%;
+    --ab-arch-h: 130px;
+    --ab-pillar-w: 44px;
+    min-height: 720px;
+    padding-top: 160px;
+    padding-bottom: 120px;
+  }
+  .ab__content {
+    width: min(540px, 100%);
+  }
+  .ab__body {
+    font-size: 16px;
+  }
+  .ab__towers {
+    display: none;
+  }
+}
+
+/* Phones: the gate spans the screen; the story sits between its pillars. */
+@media (max-width: 767px) {
+  .ab {
+    --ab-gate-x: 12px;
+    --ab-gate-top: 64px;
+    --ab-arch-h: 84px;
+    --ab-pillar-w: 26px;
+    min-height: 0;
+    padding: 140px 50px 72px;
+  }
+  .ab-arch-ticks,
+  .ab-arch-beads {
+    display: none;
+  }
+  .ab__keystone {
+    width: 112px;
+    height: 31px;
+  }
+  .ab__lantern {
+    bottom: calc(100% + 15px);
+    width: 16px;
+  }
+  .ab__capital {
+    left: -5px;
+    right: -5px;
+    height: 16px;
+  }
+  .ab__capital-top {
+    height: 7px;
+  }
+  .ab__capital-mid {
+    inset: 7px 3px 0;
+  }
+  .ab__medallion {
+    width: 4px;
+    height: 4px;
+  }
+  .ab__shaft {
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0 11px,
+        var(--ab-gold) 11px 12.25px
+      )
+      center / calc(100% - 10px) 100% no-repeat;
+  }
+  .ab__label {
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.28em;
+  }
+  .ab__label-line {
+    width: 22px;
+  }
+  .ab__title {
+    margin-top: 16px;
+    font-size: clamp(34px, 9.6vw, 46px);
+  }
+  .ab__subline {
+    font-size: clamp(20px, 5.6vw, 26px);
+  }
+  .ab__ornament {
+    margin-top: 18px;
+  }
+  .ab-orn-line {
+    width: 44px;
+  }
+  .ab__body {
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .ab__story {
+    height: 48px;
+    margin-top: 28px;
+    padding: 0 24px;
+    font-size: 13px;
+  }
+  .ab__towers {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------- Motion */
+/* Gated by html.motion-ok (set before paint only without reduced motion). */
+@keyframes ab-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ab-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ab-towers-r {
+  from {
+    opacity: 0;
+    transform: scaleX(-1) translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(-1);
+  }
+}
+.motion-ok .ab:not(.is-visible) .ab-anim,
+.motion-ok .ab:not(.is-visible) .ab__gate,
+.motion-ok .ab:not(.is-visible) .ab__towers {
+  opacity: 0;
+}
+.motion-ok .ab.is-visible .ab-anim {
+  animation: ab-up 0.7s var(--ab-ease) var(--ab-d, 0s) both;
+}
+.motion-ok .ab.is-visible .ab__gate,
+.motion-ok .ab.is-visible .ab__towers--left {
+  animation: ab-rise 1s var(--ab-ease) 0.08s both;
+}
+.motion-ok .ab.is-visible .ab__towers--right {
+  animation: ab-towers-r 1s var(--ab-ease) 0.08s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab .ab-anim,
+  .ab .ab__gate,
+  .ab .ab__towers {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}

@@ -10,10 +10,9 @@ const base =
   'inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold transition duration-200 ease-brand hover:-translate-y-0.5 active:translate-y-0 disabled:pointer-events-none disabled:opacity-60';
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-navy-700 text-white shadow-soft hover:bg-navy-900 hover:shadow-card',
-  teal: 'bg-teal-700 text-white shadow-soft hover:bg-teal-650 hover:shadow-card',
-  outline:
-    'border border-navy-700/30 bg-white text-navy-900 hover:border-navy-700 hover:shadow-soft',
+  primary: 'btn-gold',
+  teal: 'btn-gold',
+  outline: 'btn-gold-outline',
   light: 'bg-white text-navy-900 shadow-soft hover:shadow-card',
   ghostLight: 'border border-white/35 text-white hover:border-white hover:bg-white/10',
 };
@@ -100,7 +99,7 @@ export function CallPill({
         </span>
         <span
           className={cx(
-            'font-display text-lg font-extrabold tracking-tight',
+            'font-sans text-lg font-bold tracking-tight',
             dark ? 'text-white' : 'text-navy-900',
           )}
         >

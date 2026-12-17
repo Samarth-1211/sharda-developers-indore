@@ -1,0 +1,63 @@
+/* Site-visit section: pencil-style real-estate sketches in the blank areas (VisitSketch.tsx). */
+/* side margins: shown only where the margin is wide enough to hold them */
+.vs-side {
+  position: absolute;
+  top: 50%;
+  z-index: 0;
+  width: min(280px, calc((100% - 1136px) / 2 - 36px));
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+.vs-side--left {
+  left: 18px;
+}
+.vs-side--right {
+  right: 18px;
+}
+@media (max-width: 1359px) {
+  .vs-side {
+    display: none;
+  }
+}
+/* small scene under the contact details (fills the space beside the taller form) */
+.vs-scene {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  overflow: visible;
+}
+.vs-side path,
+.vs-side rect,
+.vs-side circle,
+.vs-scene path,
+.vs-scene rect,
+.vs-scene circle {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vs-line {
+  stroke: #b8913a;
+  stroke-width: 1.5;
+}
+.vs-line .vs-thin,
+.vs-thin {
+  stroke-width: 0.9;
+}
+.vs-ghost {
+  stroke: #c9a24a;
+  stroke-width: 0.8;
+  opacity: 0.45;
+}
+.vs-ghost .vs-fill {
+  fill: none;
+}
+.vs-line .vs-fill {
+  fill: #b8913a;
+}
+.vs-dash {
+  stroke-dasharray: 10 8;
+}

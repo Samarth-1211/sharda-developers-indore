@@ -83,7 +83,7 @@ export function AmenityArc() {
                     )}
                     style={place(i)}
                   >
-                    <div className="aspect-[4/5] overflow-hidden rounded-[16px] bg-navy-100 shadow-card ring-[3px] ring-white transition duration-500 ease-brand group-hover:-translate-y-2 group-hover:shadow-lift md:rounded-[24px] md:ring-4">
+                    <div className="aspect-[4/5] overflow-hidden rounded-[16px] bg-navy-100 shadow-card ring-[3px] ring-gold-400/70 transition duration-500 ease-brand group-hover:-translate-y-2 group-hover:shadow-lift md:rounded-[24px] md:ring-4">
                       <Img
                         name={c.image}
                         alt={c.label}
@@ -104,7 +104,7 @@ export function AmenityArc() {
               <p className="eyebrow">{l.eyebrow}</p>
               <h2
                 id="life-title"
-                className="mt-3 font-display text-[34px] font-extrabold leading-[1.02] tracking-[-0.03em] text-navy-900 md:mt-4 md:text-[46px] lg:text-[60px]"
+                className="mt-3 font-display text-[38px] font-bold leading-[1.02] text-navy-900 md:mt-4 md:text-[52px] lg:text-[66px]"
               >
                 {l.h2}
               </h2>
@@ -114,7 +114,7 @@ export function AmenityArc() {
               </p>
               <a
                 href="#amenities"
-                className="mt-7 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-navy-900 px-6 text-[15px] font-bold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-navy-700"
+                className="btn-gold mt-7 inline-flex min-h-[48px] items-center gap-2 rounded-full px-7 text-[14px] font-semibold uppercase tracking-[0.12em] hover:-translate-y-0.5"
               >
                 {l.cta}
                 <ArrowDown aria-hidden className="h-4 w-4" strokeWidth={2} />

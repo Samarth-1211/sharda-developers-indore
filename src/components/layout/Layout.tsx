@@ -56,20 +56,17 @@ export function Layout({ children }: { children: ReactNode }) {
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-navy-900 focus:px-5 focus:py-3 focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-navy-950 focus:px-5 focus:py-3 focus:text-white"
       >
         {site.nav.skip}
       </a>
-      <Header bookHref={bookHref} isProject={isProject} />
+      <Header isProject={isProject} />
       <main id="main" tabIndex={-1} className="overflow-x-clip outline-none">
         {children}
       </main>
       <Footer />
       {/* Spacer so the fixed mobile bar never covers the footer. */}
-      <div
-        aria-hidden
-        className="h-[calc(68px+env(safe-area-inset-bottom))] bg-navy-950 md:hidden"
-      />
+      <div aria-hidden className="h-[calc(68px+env(safe-area-inset-bottom))] bg-white md:hidden" />
       <MobileActionBar bookHref={bookHref} />
       <WhatsAppFab />
     </>

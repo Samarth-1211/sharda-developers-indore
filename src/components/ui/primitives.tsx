@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { CircleCheck, Hammer, ShieldCheck } from 'lucide-react';
-import { lines, site, type LineKey } from '../../content/site';
+import { site } from '../../content/site';
 import { cx } from '../../lib/cx';
 
 export function Eyebrow({
@@ -15,24 +15,7 @@ export function Eyebrow({
   return <p className={cx('eyebrow', center && 'text-center', className)}>{children}</p>;
 }
 
-/** One Hindi accent line, always in Mukta with lang="hi". */
-export function HindiLine({
-  k,
-  className,
-  as: Tag = 'p',
-}: {
-  k: LineKey;
-  className?: string;
-  as?: 'p' | 'span';
-}) {
-  return (
-    <Tag lang="hi" className={cx('hindi-accent', className)}>
-      {lines[k].hi}
-    </Tag>
-  );
-}
-
-/** Playfair italic punchline. */
+/** Bold upright punchline. */
 export function Punch({
   children,
   className,
@@ -99,7 +82,7 @@ export function SectionHeading({
   eyebrow,
   a,
   b,
-  accent = 'text-green-700',
+  accent = 'text-gold-grad',
   center,
   as: Tag = 'h2',
   className,
@@ -116,16 +99,19 @@ export function SectionHeading({
 }) {
   return (
     <div className={cx(center && 'text-center', className)}>
-      <Eyebrow className={dark ? 'text-gold-400' : undefined}>{eyebrow}</Eyebrow>
+      <Eyebrow className={cx('inline-flex items-center gap-3', dark ? 'text-gold-400' : undefined)}>
+        <span aria-hidden className="h-px w-8 bg-gold-400" />
+        {eyebrow}
+        {center && <span aria-hidden className="h-px w-8 bg-gold-400" />}
+      </Eyebrow>
       <Tag
         className={cx(
-          'mt-4 text-balance font-extrabold',
+          'mt-4 text-balance font-bold',
           Tag === 'h1' ? 'text-h1' : 'text-h2',
           dark ? 'text-white' : 'text-navy-900',
         )}
       >
-        {a}{' '}
-        <span className={cx('font-serif font-semibold italic tracking-normal', accent)}>{b}</span>
+        {a} <span className={cx('font-serif font-bold tracking-normal', accent)}>{b}</span>
       </Tag>
     </div>
   );

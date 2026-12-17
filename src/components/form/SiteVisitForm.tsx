@@ -40,8 +40,21 @@ const CHOICES: { value: ProjectChoice; label: string }[] = [
 const isChoice = (v: string | null): v is ProjectChoice =>
   v === 'paradise' || v === 'greens' || v === 'both';
 
-export function SiteVisitForm({ defaultProject = 'both' }: { defaultProject?: ProjectChoice }) {
+export type FormIntent = 'visit' | 'brochure';
+
+export function SiteVisitForm({
+  defaultProject = 'both',
+  intent = 'visit',
+  bare = false,
+}: {
+  defaultProject?: ProjectChoice;
+  /** 'brochure' asks for the brochure on WhatsApp instead of a site visit (no date field). */
+  intent?: FormIntent;
+  /** Inside a popup: no card, no title (the popup supplies both). */
+  bare?: boolean;
+}) {
   const f = site.form;
+  const brochure = intent === 'brochure';
   const uid = useId();
   const id = (k: string) => `${uid}-${k}`;
   const [sendError, setSendError] = useState(false);
@@ -84,12 +97,15 @@ export function SiteVisitForm({ defaultProject = 'both' }: { defaultProject?: Pr
     // Build the WhatsApp message with every detail the visitor entered.
     const label = CHOICES.find((c) => c.value === v.project)?.label ?? v.project;
     const message = [
-      'New site visit request — Sharda Developers',
+      brochure
+        ? 'Brochure request — Sharda Developers'
+        : 'New site visit request — Sharda Developers',
       '',
       `Name: ${v.name.trim()}`,
       `Mobile: +91${v.mobile}`,
       `Interested in: ${label}`,
-      `Preferred date: ${v.visitDate || 'Not specified'}`,
+      ...(brochure ? ['Please send me the project brochure.'] : []),
+      ...(brochure ? [] : [`Preferred date: ${v.visitDate || 'Not specified'}`]),
     ].join('\n');
 
     // Best-effort: also record the lead to the endpoint (e.g. a Google Sheet) if configured.
@@ -122,14 +138,23 @@ export function SiteVisitForm({ defaultProject = 'both' }: { defaultProject?: Pr
       noValidate
       onSubmit={handleSubmit(onSubmit)}
       onFocus={onFocus}
-      aria-labelledby={id('title')}
-      className="rounded-[24px] bg-white p-6 text-ink-600 shadow-deep sm:p-8"
+      aria-labelledby={bare ? undefined : id('title')}
+      aria-label={bare ? (brochure ? f.brochureTitle : f.title) : undefined}
+      className={cx(
+        'text-ink-600',
+        !bare && 'rounded-[24px] border border-gold-400/50 bg-white p-6 shadow-gold sm:p-8',
+      )}
     >
-      <h3 id={id('title')} className="font-display text-2xl font-extrabold text-navy-900">
-        {f.title}
-      </h3>
+      {!bare && (
+        <h3
+          id={id('title')}
+          className="font-display text-[30px] font-bold leading-tight text-navy-900"
+        >
+          {brochure ? f.brochureTitle : f.title}
+        </h3>
+      )}
 
-      <div className="mt-6 space-y-5">
+      <div className={cx('space-y-5', !bare && 'mt-6')}>
         <div>
           <label htmlFor={id('name')} className="mb-1.5 block text-sm font-semibold text-navy-900">
             {f.name}
@@ -206,7 +231,7 @@ export function SiteVisitForm({ defaultProject = 'both' }: { defaultProject?: Pr
                 key={c.value}
                 className={cx(
                   'relative flex min-h-[44px] cursor-pointer items-center justify-center rounded-full px-2 text-center text-[13px] font-semibold leading-tight text-ink-600 transition duration-200 sm:text-sm',
-                  'has-[:checked]:bg-navy-700 has-[:checked]:text-white has-[:checked]:shadow-soft',
+                  'has-[:checked]:btn-gold has-[:checked]:text-navy-950',
                   'has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-navy-700/30',
                 )}
               >
@@ -217,7 +242,7 @@ export function SiteVisitForm({ defaultProject = 'both' }: { defaultProject?: Pr
           </div>
         </fieldset>
 
-        <div>
+        <div hidden={brochure}>
           <label htmlFor={id('date')} className="mb-1.5 block text-sm font-semibold text-navy-900">
             {f.date} <span className="font-normal text-ink-500">{f.optional}</span>
           </label>
@@ -290,7 +315,7 @@ export function SiteVisitForm({ defaultProject = 'both' }: { defaultProject?: Pr
       <button
         type="submit"
         disabled={isSubmitting}
-        className="group mt-6 inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full bg-navy-700 px-6 text-base font-semibold text-white shadow-soft transition duration-200 ease-brand hover:-translate-y-0.5 hover:bg-navy-900 hover:shadow-card disabled:pointer-events-none disabled:opacity-70"
+        className="btn-gold group mt-6 inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold uppercase tracking-[0.1em] hover:-translate-y-0.5 hover:shadow-card disabled:pointer-events-none disabled:opacity-70"
       >
         {isSubmitting ? (
           <>
@@ -299,7 +324,7 @@ export function SiteVisitForm({ defaultProject = 'both' }: { defaultProject?: Pr
           </>
         ) : (
           <>
-            {f.submit}
+            {brochure ? f.brochureSubmit : f.submit}
             <ArrowRight
               aria-hidden
               className="h-5 w-5 transition-transform group-hover:translate-x-1"
@@ -309,7 +334,7 @@ export function SiteVisitForm({ defaultProject = 'both' }: { defaultProject?: Pr
         )}
       </button>
       <p className="mt-3 text-center text-[13px] text-ink-500" aria-live="polite">
-        {isSubmitting ? f.sending : f.note}
+        {isSubmitting ? f.sending : brochure ? f.brochureNote : f.note}
       </p>
     </form>
   );

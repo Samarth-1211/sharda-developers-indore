@@ -1,84 +1,100 @@
+import { useEffect, useRef, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { site } from '../../content/site';
-import { projectList } from '../../content/projects';
-import { images } from '../../generated/images';
+import { ArchArt, KeystoneArt, LanternArt, TowersArt } from './AboutArt';
 
-const OPT = '/assets/optimized';
-const bg = images['about-blue'];
-const set = (fmt: string) => bg.widths.map((w) => `${OPT}/about-blue-${w}.${fmt} ${w}w`).join(', ');
+/** Stagger index → animation delay (0.08s apart). */
+const at = (i: number) => ({ '--ab-d': `${i * 0.08}s` }) as CSSProperties;
 
-/** About us — compact band on the client's deep-blue backdrop, bold ivory type. */
+/** Small gold ornament: line · three diamonds · line. */
+function Ornament({ className, style }: { className: string; style?: CSSProperties }) {
+  return (
+    <span aria-hidden="true" className={className} style={style}>
+      <span className="ab-orn-line" />
+      <span className="ab-orn-dia ab-orn-dia--sm" />
+      <span className="ab-orn-dia" />
+      <span className="ab-orn-dia ab-orn-dia--sm" />
+      <span className="ab-orn-line ab-orn-line--out" />
+    </span>
+  );
+}
+
+/**
+ * About us — right after the hero, on pure white. A detailed gold gate (triple-line arch with
+ * stonework ticks and beads, a flourished keystone, two fluted pillars with two-tier caps and
+ * lanterns) frames the centred story; detailed gold towers and trees stand in the bottom corners.
+ * All artwork is original (AboutArt.tsx). Elements fade up once when the section scrolls into
+ * view (styles in about-band.css; off for reduced motion).
+ */
 export function AboutBand() {
   const a = site.home.about;
-  return (
-    <section
-      id="about"
-      aria-labelledby="about-title"
-      data-section="about"
-      className="relative isolate overflow-hidden bg-royal-900 py-14 md:py-16 [&_:focus-visible]:outline-ivory"
-    >
-      <picture>
-        <source type="image/avif" srcSet={set('avif')} sizes="100vw" />
-        <source type="image/webp" srcSet={set('webp')} sizes="100vw" />
-        <img
-          src={bg.src}
-          alt=""
-          width={bg.width}
-          height={bg.height}
-          loading="lazy"
-          decoding="async"
-          className="absolute inset-0 -z-10 h-full w-full object-cover"
-        />
-      </picture>
+  const ref = useRef<HTMLElement>(null);
 
-      <div
-        data-reveal
-        className="container-content grid items-center gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-16"
-      >
-        <div>
-          <p className="eyebrow text-gold-400">{a.eyebrow}</p>
-          <h2
-            id="about-title"
-            className="mt-3 font-display text-[clamp(32px,4vw,52px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-ivory"
-          >
-            {a.h2a} <span className="block text-gold-400">{a.h2b}</span>
-          </h2>
-        </div>
-        <div>
-          <p className="text-[17px] font-semibold leading-relaxed text-ivory/90">{a.body}</p>
-          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[13px] font-bold uppercase tracking-[0.14em] text-gold-400">
-            {a.values.map((v) => (
-              <li key={v} className="flex items-center gap-2">
-                <span aria-hidden className="h-1.5 w-1.5 rotate-45 bg-gold-400" />
-                {v}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            {projectList.map((p) => (
-              <Link
-                key={p.slug}
-                to={p.path}
-                className="group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ivory/40 px-5 text-sm font-bold text-ivory transition hover:border-ivory hover:bg-ivory hover:text-royal-900"
-              >
-                {p.name}
-                <ArrowUpRight
-                  aria-hidden
-                  className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  strokeWidth={2}
-                />
-              </Link>
-            ))}
-            <Link
-              to="/about-us"
-              className="inline-flex min-h-[44px] items-center gap-2 px-2 text-sm font-semibold text-ivory/85 underline-offset-4 hover:text-ivory hover:underline"
-            >
-              {a.more}
-              <ArrowRight aria-hidden className="h-4 w-4" strokeWidth={2} />
-            </Link>
-          </div>
-        </div>
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (!('IntersectionObserver' in window)) {
+      el.classList.add('is-visible');
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e?.isIntersecting) {
+          el.classList.add('is-visible');
+          io.disconnect();
+        }
+      },
+      { threshold: 0.2 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <section ref={ref} id="about" aria-labelledby="about-title" data-section="about" className="ab">
+      <div aria-hidden="true" className="ab__gate">
+        <ArchArt />
+        <KeystoneArt />
+        {(['left', 'right'] as const).map((side) => (
+          <span key={side} className={`ab__pillar ab__pillar--${side}`}>
+            <LanternArt />
+            <span className="ab__capital">
+              <span className="ab__capital-top" />
+              <span className="ab__capital-mid">
+                <span className="ab__medallion" />
+              </span>
+            </span>
+            <span className="ab__shaft" />
+          </span>
+        ))}
+      </div>
+
+      <TowersArt side="left" />
+      <TowersArt side="right" />
+
+      <div className="ab__content">
+        <p className="ab__label ab-anim" style={at(0)}>
+          <span aria-hidden="true" className="ab__label-line" />
+          <span aria-hidden="true" className="ab__label-dia" />
+          {a.eyebrow}
+          <span aria-hidden="true" className="ab__label-dia" />
+          <span aria-hidden="true" className="ab__label-line ab__label-line--out" />
+        </p>
+        <h2 id="about-title" className="ab__title ab-anim" style={at(1)}>
+          {a.title}
+        </h2>
+        <p className="ab__subline ab-anim" style={at(2)}>
+          {a.sublineA} <em>{a.sublineB}</em>
+        </p>
+        <Ornament className="ab__ornament ab-anim" style={at(3)} />
+        <p className="ab__body ab-anim" style={at(4)}>
+          {a.body}
+        </p>
+        <Link to="/about-us" className="ab__story ab-anim" style={at(5)}>
+          {a.story}
+          <ArrowRight aria-hidden="true" className="ab__story-arrow" strokeWidth={2} />
+        </Link>
       </div>
     </section>
   );
