@@ -1,6 +1,6 @@
 # Sharda Developers — website
 
-Marketing site for **Sharda Developers, Indore**: Sharda Paradise (Navdapanth, RERA P-IND-26-6360)
+Marketing site for **Sharda Developers, Indore**: Sharda Paradise (Navdapanth, RERA P-IND-26-4360)
 and Sharda Greens (Betma, RERA P-IND-23-4395). Built to turn ad and search traffic into calls,
 WhatsApp chats and site-visit bookings.
 

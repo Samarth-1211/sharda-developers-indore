@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod/mini';
@@ -8,7 +8,7 @@ import { config } from '../../config';
 import { site } from '../../content/site';
 import { projects } from '../../content/projects';
 import { track } from '../../lib/analytics';
-import { submitLead, type ProjectChoice } from '../../lib/lead';
+import { markLeadPending, submitLead, type ProjectChoice } from '../../lib/lead';
 import { cx } from '../../lib/cx';
 import { Img } from '../ui/Img';
 
@@ -41,23 +41,18 @@ const CHOICES: { value: ProjectChoice; label: string }[] = [
 const isChoice = (v: string | null): v is ProjectChoice =>
   v === 'paradise' || v === 'greens' || v === 'both';
 
-export type FormIntent = 'visit' | 'brochure';
-
 export function SiteVisitForm({
   defaultProject = 'both',
-  intent = 'visit',
   bare = false,
 }: {
   defaultProject?: ProjectChoice;
-  /** 'brochure' asks for the brochure on WhatsApp instead of a site visit (no date field). */
-  intent?: FormIntent;
   /** Inside a popup: no card, no title (the popup supplies both). */
   bare?: boolean;
 }) {
   const f = site.form;
-  const brochure = intent === 'brochure';
   const uid = useId();
   const id = (k: string) => `${uid}-${k}`;
+  const navigate = useNavigate();
   const [sendError, setSendError] = useState(false);
   const [minDate, setMinDate] = useState<string | undefined>(undefined);
   const started = useRef(false);
@@ -92,24 +87,10 @@ export function SiteVisitForm({
     track('form_start', { form: 'site_visit' });
   };
 
+  // Saves the lead as a new row in the Google Sheet (VITE_LEAD_ENDPOINT, docs/lead-endpoint.gs),
+  // then shows /thank-you. If saving fails, the visitor sees call / WhatsApp links instead.
   const onSubmit = async (v: FormValues) => {
     setSendError(false);
-
-    // Build the WhatsApp message with every detail the visitor entered.
-    const label = CHOICES.find((c) => c.value === v.project)?.label ?? v.project;
-    const message = [
-      brochure
-        ? 'Brochure request — Sharda Developers'
-        : 'New site visit request — Sharda Developers',
-      '',
-      `Name: ${v.name.trim()}`,
-      `Mobile: +91${v.mobile}`,
-      `Interested in: ${label}`,
-      ...(brochure ? ['Please send me the project brochure.'] : []),
-      ...(brochure ? [] : [`Preferred date: ${v.visitDate || 'Not specified'}`]),
-    ].join('\n');
-
-    // Best-effort: also record the lead to the endpoint (e.g. a Google Sheet) if configured.
     try {
       await submitLead({
         name: v.name.trim(),
@@ -117,12 +98,12 @@ export function SiteVisitForm({
         project: v.project,
         visitDate: v.visitDate || undefined,
       });
+      markLeadPending(v.project);
+      navigate(`/thank-you?project=${v.project}`);
     } catch (err) {
       console.error(err);
+      setSendError(true);
     }
-
-    // Redirect this tab straight to WhatsApp (+91 91792 00110) with the details filled in.
-    window.location.href = config.whatsapp.href(message);
   };
 
   const mobileReg = register('mobile');
@@ -140,7 +121,7 @@ export function SiteVisitForm({
       onSubmit={handleSubmit(onSubmit)}
       onFocus={onFocus}
       aria-labelledby={bare ? undefined : id('title')}
-      aria-label={bare ? (brochure ? f.brochureTitle : f.title) : undefined}
+      aria-label={bare ? f.title : undefined}
       className={cx(
         'text-ink-600',
         !bare &&
@@ -167,7 +148,7 @@ export function SiteVisitForm({
           id={id('title')}
           className="font-display text-[30px] font-bold leading-tight text-navy-900"
         >
-          {brochure ? f.brochureTitle : f.title}
+          {f.title}
         </h3>
       )}
 
@@ -259,7 +240,7 @@ export function SiteVisitForm({
           </div>
         </fieldset>
 
-        <div hidden={brochure}>
+        <div>
           <label htmlFor={id('date')} className="mb-1.5 block text-sm font-semibold text-navy-900">
             {f.date} <span className="font-normal text-ink-500">{f.optional}</span>
           </label>
@@ -341,7 +322,7 @@ export function SiteVisitForm({
           </>
         ) : (
           <>
-            {brochure ? f.brochureSubmit : f.submit}
+            {f.submit}
             <ArrowRight
               aria-hidden
               className="h-5 w-5 transition-transform group-hover:translate-x-1"
@@ -351,7 +332,7 @@ export function SiteVisitForm({
         )}
       </button>
       <p className="mt-3 text-center text-[13px] text-ink-500" aria-live="polite">
-        {isSubmitting ? f.sending : brochure ? f.brochureNote : f.note}
+        {isSubmitting ? f.sending : f.note}
       </p>
     </form>
   );

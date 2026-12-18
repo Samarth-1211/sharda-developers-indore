@@ -18,6 +18,8 @@ import { cx } from '../../../lib/cx';
 import { AmenityArt } from './AmenityArt';
 import { PhotoSlider } from './PhotoSlider';
 import { useEnquiry } from './enquiryContext';
+import { BrochureButton } from './BrochureButton';
+import { IntroVideo } from './IntroVideo';
 
 /* ------------------------------------------------------------------ Hero */
 
@@ -88,17 +90,13 @@ export function LandingHero({ project }: { project: Project }) {
           <button
             type="button"
             className="pl-hero__btn pl-hero__btn--primary"
-            onClick={() => enquire('visit')}
+            onClick={() => enquire()}
           >
             Enquire now
           </button>
-          <button
-            type="button"
-            className="pl-hero__btn pl-hero__btn--ghost"
-            onClick={() => enquire('brochure')}
-          >
+          <BrochureButton project={project} className="pl-hero__btn pl-hero__btn--ghost">
             Download brochure
-          </button>
+          </BrochureButton>
         </div>
       </div>
     </section>
@@ -117,13 +115,10 @@ function Leaf() {
 }
 
 export function LandingIntro({ project }: { project: Project }) {
-  const enquire = useEnquiry();
-  const { introImage, bullets } = project.landing;
+  const { introVideo, bullets } = project.landing;
   return (
     <section className="pl-intro" data-section="intro" aria-label={`About ${project.name}`}>
-      <div className="pl-intro__media">
-        <Img name={introImage.image} alt={introImage.alt} sizes="(min-width: 1025px) 50vw, 100vw" />
-      </div>
+      <IntroVideo video={introVideo} />
       <div className="pl-intro__text pl-anim-right" data-reveal="pl">
         <p>{project.heroBody}</p>
         <ul className="pl-intro__list">
@@ -135,9 +130,9 @@ export function LandingIntro({ project }: { project: Project }) {
           ))}
         </ul>
         <div className="pl-intro__cta">
-          <button type="button" className="pl-btn" onClick={() => enquire('brochure')}>
+          <BrochureButton project={project} className="pl-btn">
             Download Brochure
-          </button>
+          </BrochureButton>
         </div>
       </div>
     </section>

@@ -6,7 +6,13 @@
  */
 import { config } from '../config';
 
-type EventName = 'click_call' | 'click_whatsapp' | 'view_project' | 'form_start' | 'generate_lead';
+type EventName =
+  | 'click_call'
+  | 'click_whatsapp'
+  | 'view_project'
+  | 'form_start'
+  | 'generate_lead'
+  | 'download_brochure';
 type Params = Record<string, string | number | undefined>;
 
 type Fbq = ((...args: unknown[]) => void) & {

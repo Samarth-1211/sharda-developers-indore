@@ -1,7 +1,6 @@
 import { createContext, useContext } from 'react';
-import type { FormIntent } from '../../form/SiteVisitForm';
 
-export const EnquiryContext = createContext<(intent?: FormIntent) => void>(() => {});
+export const EnquiryContext = createContext<() => void>(() => {});
 
-/** Opens the project-page enquiry popup (site visit by default, or a brochure request). */
+/** Opens the project-page site-visit popup. */
 export const useEnquiry = () => useContext(EnquiryContext);

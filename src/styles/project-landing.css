@@ -329,6 +329,13 @@
   height: 100%;
   object-fit: cover;
 }
+/* project film on YouTube (IntroVideo.tsx), same box as the picture */
+.pl-intro__media--video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
 .pl-intro__text {
   padding: 0 10px;
 }
@@ -1333,5 +1340,52 @@ body:has(.pl) .wa-fab svg {
   .pl-popup__box {
     max-width: 371px;
     padding: 24px 20px;
+  }
+}
+
+/* "Brochure downloaded" confirmation (BrochureButton.tsx) */
+.pl-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px 12px 14px;
+  border-radius: 999px;
+  background: #1c1406;
+  box-shadow: 0 14px 34px rgb(0 0 0 / 0.28);
+  color: #fff;
+  font-family: var(--pl-sans, 'Inter', system-ui, sans-serif);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  animation: pl-toast-in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.pl-toast svg {
+  width: 22px;
+  height: 22px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--pl-gold-btn, #c9a24a);
+  color: #1c1406;
+}
+@keyframes pl-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+}
+/* phones: sit above the Call / WhatsApp / Book visit bar */
+@media (max-width: 767px) {
+  .pl-toast {
+    bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pl-toast {
+    animation: none;
   }
 }

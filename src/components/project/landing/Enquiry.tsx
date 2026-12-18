@@ -3,22 +3,19 @@ import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import type { ProjectSlug } from '../../../config';
 import { images } from '../../../generated/images';
-import { SiteVisitForm, type FormIntent } from '../../form/SiteVisitForm';
+import { SiteVisitForm } from '../../form/SiteVisitForm';
 import { EnquiryContext } from './enquiryContext';
 
-const COPY: Record<FormIntent, string> = {
-  visit: 'Please fill the form to book your site visit.',
-  brochure: 'Please fill the form to get the brochure.',
-};
+const TITLE = 'Please fill the form to book your site visit.';
 
 /**
  * Project-page enquiry popup + the fixed side "Enquire Now" tab.
  * Any link to #visit on the page (header "Contact", mobile "Book a site visit") opens it too.
  */
 export function EnquiryProvider({ slug, children }: { slug: ProjectSlug; children: ReactNode }) {
-  const [intent, setIntent] = useState<FormIntent | null>(null);
-  const open = useCallback((i: FormIntent = 'visit') => setIntent(i), []);
-  const close = useCallback(() => setIntent(null), []);
+  const [shown, setShown] = useState(false);
+  const open = useCallback(() => setShown(true), []);
+  const close = useCallback(() => setShown(false), []);
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -26,34 +23,26 @@ export function EnquiryProvider({ slug, children }: { slug: ProjectSlug; childre
       const href = a?.getAttribute('href') ?? '';
       if (href === '#visit' || href.endsWith(`${window.location.pathname}#visit`)) {
         e.preventDefault();
-        open('visit');
+        open();
       }
     };
     document.addEventListener('click', onClick, true);
-    if (window.location.hash === '#visit') open('visit');
+    if (window.location.hash === '#visit') open();
     return () => document.removeEventListener('click', onClick, true);
   }, [open]);
 
   return (
     <EnquiryContext.Provider value={open}>
       {children}
-      <button type="button" className="pl-side-enquire" onClick={() => open('visit')}>
+      <button type="button" className="pl-side-enquire" onClick={() => open()}>
         Enquire Now
       </button>
-      {intent && <EnquiryPopup intent={intent} slug={slug} onClose={close} />}
+      {shown && <EnquiryPopup slug={slug} onClose={close} />}
     </EnquiryContext.Provider>
   );
 }
 
-function EnquiryPopup({
-  intent,
-  slug,
-  onClose,
-}: {
-  intent: FormIntent;
-  slug: ProjectSlug;
-  onClose: () => void;
-}) {
+function EnquiryPopup({ slug, onClose }: { slug: ProjectSlug; onClose: () => void }) {
   const box = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
 
@@ -118,8 +107,8 @@ function EnquiryPopup({
           height={logo.height}
           alt="Sharda Developers"
         />
-        <h3 id="pl-popup-title">{COPY[intent]}</h3>
-        <SiteVisitForm defaultProject={slug} intent={intent} bare />
+        <h3 id="pl-popup-title">{TITLE}</h3>
+        <SiteVisitForm defaultProject={slug} bare />
         <button type="button" className="pl-popup__close" onClick={onClose} aria-label="Close">
           <X aria-hidden strokeWidth={2.5} />
         </button>

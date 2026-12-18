@@ -40,13 +40,23 @@ export interface PhotoItem {
  * connectivity → live view → gallery → map). Only client-supplied facts: brochure,
  * site plan, project videos (media-src/) and the landmarks above.
  */
+/** A project film on YouTube, shown beside the intro text. */
+export interface IntroVideo {
+  /** YouTube embed URL. */
+  src: string;
+  /** Read out to screen readers. */
+  title: string;
+}
+
 export interface ProjectLanding {
   /** Hero banner photo, behind the project logo. No signboard in it: the logo carries the name. */
   banner: ImageName;
   /** Project logo for the hero, without a tagline (shown in white over the banner). */
   heroLogo: ImageName;
-  /** Picture beside the intro text. */
+  /** Picture of the project (used where the film is not shown). */
   introImage: PhotoItem;
+  /** Film beside the intro text, in place of the picture. */
+  introVideo: IntroVideo;
   /** Leaf-bullet facts under the intro text. */
   bullets: string[];
   /** Amenities carousel (renders). */
@@ -78,6 +88,8 @@ export interface Project {
   name: string;
   short: string;
   rera: string;
+  /** Client's brochure PDF (web copy, images at 150 dpi), downloaded after the brochure form. */
+  brochure: { href: string; file: string };
   locality: string;
   /** "Navdapanth, Indore" */
   location: string;
@@ -133,7 +145,11 @@ export const projects: Record<ProjectSlug, Project> = {
     path: '/sharda-paradise',
     name: 'Sharda Paradise',
     short: 'Paradise',
-    rera: 'P-IND-26-6360',
+    rera: 'P-IND-26-4360',
+    brochure: {
+      href: '/assets/brochures/sharda-paradise-brochure.pdf',
+      file: 'Sharda Paradise brochure.pdf',
+    },
     locality: 'Navdapanth',
     location: 'Navdapanth, Indore',
     supportLine: 'Just 10 min from the airport, near the upcoming economic corridor',
@@ -310,7 +326,7 @@ export const projects: Record<ProjectSlug, Project> = {
     mapEmbed: 'https://maps.google.com/maps?q=22.692605,75.770777&t=k&z=17&output=embed',
     heroLine: '10 min from the airport',
     seo: {
-      title: 'Sharda Paradise, Navdapanth Indore · RERA P-IND-26-6360',
+      title: 'Sharda Paradise, Navdapanth Indore · RERA P-IND-26-4360',
       description:
         'Premium residential plots of 700–1,000 sq ft on the Indore–Ahmedabad Highway, 10 min from the airport. 15 amenities. Book a free site visit.',
       og: '/og-paradise.jpg',
@@ -318,6 +334,11 @@ export const projects: Record<ProjectSlug, Project> = {
     landing: {
       banner: 'p-jacaranda-walk',
       heroLogo: 'sharda-paradise-wordmark',
+      // "SHARDA PARADISE INDORE" (YouTube H59Mz6sgFeI)
+      introVideo: {
+        src: 'https://www.youtube-nocookie.com/embed/H59Mz6sgFeI?rel=0',
+        title: 'Sharda Paradise, Indore: project film',
+      },
       introImage: {
         image: 'p-gate-sunset',
         alt: 'Sharda Paradise entrance gate on the Indore–Ahmedabad Highway in the evening glow',
@@ -325,7 +346,7 @@ export const projects: Record<ProjectSlug, Project> = {
       bullets: [
         'Residential plots from 700 to 1,000 sq ft',
         'Wide CC roads, underground electric line & drainage',
-        'RERA registered · P-IND-26-6360',
+        'RERA registered · P-IND-26-4360',
       ],
       amenityPhotos: [
         { image: 'p-lawn-gym', alt: 'Curved garden with stepping stones and open-gym equipment' },
@@ -423,6 +444,10 @@ export const projects: Record<ProjectSlug, Project> = {
     name: 'Sharda Greens',
     short: 'Greens',
     rera: 'P-IND-23-4395',
+    brochure: {
+      href: '/assets/brochures/sharda-greens-brochure.pdf',
+      file: 'Sharda Greens brochure.pdf',
+    },
     locality: 'Betma',
     location: 'Betma, Indore',
     supportLine: 'Near the Indore–Ahmedabad National Highway & Pithampur Sector 7',
@@ -590,7 +615,6 @@ export const projects: Record<ProjectSlug, Project> = {
       { size: "16' × 40'", area: '640' },
       { size: "15' × 41'", area: '615' },
       { size: "15' × 40'", area: '600' },
-      { size: "15' × 26'", area: '390' },
     ],
     plotsNote:
       "The plan also marks shop-cum-residential plots (20' × 50') on the proposed 60' road.",
@@ -615,12 +639,17 @@ export const projects: Record<ProjectSlug, Project> = {
     landing: {
       banner: 'g-aerial-garden',
       heroLogo: 'sharda-greens-logo',
+      // "SHARDA GREENS Walkthrough" (YouTube vCRlcCm1Lqk)
+      introVideo: {
+        src: 'https://www.youtube-nocookie.com/embed/vCRlcCm1Lqk?rel=0',
+        title: 'Sharda Greens, Betma: 3D walkthrough',
+      },
       introImage: {
         image: 'g-boulevard',
         alt: 'Central garden strip along the Sharda Greens boulevard, lit at night',
       },
       bullets: [
-        'Residential plots from 390 to 2,000 sq ft',
+        'Residential plots from 600 to 2,000 sq ft',
         'Wide CC roads, underground drainage & street lights',
         'RERA registered · P-IND-23-4395',
       ],
