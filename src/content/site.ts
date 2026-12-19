@@ -100,7 +100,7 @@ const en = {
     /** Key facts band (marquee). Only verified facts. */
     marquee: [
       'RERA-approved colonies in Indore',
-      'Sharda Paradise · RERA P-IND-26-4360',
+      'Sharda Paradise · RERA P-IND-26-6360',
       'Sharda Greens · RERA P-IND-23-4395',
       '10 min to Devi Ahilya Holkar Airport',
       'On the Indore–Ahmedabad Highway',
@@ -132,7 +132,7 @@ const en = {
         { big: '2021', text: 'Building homes for Indore families since 2021.' },
         {
           title: 'RERA-registered',
-          text: 'Sharda Paradise P-IND-26-4360 · Sharda Greens P-IND-23-4395.',
+          text: 'Sharda Paradise P-IND-26-6360 · Sharda Greens P-IND-23-4395.',
         },
         {
           big: '15',
@@ -228,7 +228,7 @@ const en = {
       emailLabel: 'Email us',
     },
   },
-  proofNote: 'Sharda Paradise RERA No. P-IND-26-4360 · Sharda Greens RERA No. P-IND-23-4395.',
+  proofNote: 'Sharda Paradise RERA No. P-IND-26-6360 · Sharda Greens RERA No. P-IND-23-4395.',
   form: {
     title: 'Book a site visit',
     name: 'Your name',
@@ -356,7 +356,7 @@ const en = {
       {
         q: 'Are Sharda Paradise and Sharda Greens RERA-registered?',
         answer:
-          'Yes. Sharda Paradise is registered under RERA No. P-IND-26-4360 and Sharda Greens under RERA No. P-IND-23-4395.',
+          'Yes. Sharda Paradise is registered under RERA No. P-IND-26-6360 and Sharda Greens under RERA No. P-IND-23-4395.',
       },
       {
         q: 'What plot sizes are available at Sharda Paradise?',

@@ -145,7 +145,7 @@ export const projects: Record<ProjectSlug, Project> = {
     path: '/sharda-paradise',
     name: 'Sharda Paradise',
     short: 'Paradise',
-    rera: 'P-IND-26-4360',
+    rera: 'P-IND-26-6360',
     brochure: {
       href: '/assets/brochures/sharda-paradise-brochure.pdf',
       file: 'Sharda Paradise brochure.pdf',
@@ -326,7 +326,7 @@ export const projects: Record<ProjectSlug, Project> = {
     mapEmbed: 'https://maps.google.com/maps?q=22.692605,75.770777&t=k&z=17&output=embed',
     heroLine: '10 min from the airport',
     seo: {
-      title: 'Sharda Paradise, Navdapanth Indore · RERA P-IND-26-4360',
+      title: 'Sharda Paradise, Navdapanth Indore · RERA P-IND-26-6360',
       description:
         'Premium residential plots of 700–1,000 sq ft on the Indore–Ahmedabad Highway, 10 min from the airport. 15 amenities. Book a free site visit.',
       og: '/og-paradise.jpg',
@@ -346,7 +346,7 @@ export const projects: Record<ProjectSlug, Project> = {
       bullets: [
         'Residential plots from 700 to 1,000 sq ft',
         'Wide CC roads, underground electric line & drainage',
-        'RERA registered · P-IND-26-4360',
+        'RERA registered · P-IND-26-6360',
       ],
       amenityPhotos: [
         { image: 'p-lawn-gym', alt: 'Curved garden with stepping stones and open-gym equipment' },
