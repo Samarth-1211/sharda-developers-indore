@@ -25,9 +25,9 @@ export function MobileActionBar({ bookHref }: { bookHref: string }) {
         href={config.whatsapp.href(WA_TEXT)}
         target="_blank"
         rel="noopener noreferrer"
-        className={`${cell} border-x border-line-soft text-whatsapp`}
+        className={`${cell} border-x border-line-soft text-navy-900`}
       >
-        <MessageCircle aria-hidden className="h-[18px] w-[18px]" strokeWidth={2} />
+        <MessageCircle aria-hidden className="h-[20px] w-[20px] text-whatsapp" strokeWidth={2.25} />
         {site.nav.whatsapp}
       </a>
       <div className="flex items-stretch p-2.5">

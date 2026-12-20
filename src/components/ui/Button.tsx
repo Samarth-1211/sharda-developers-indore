@@ -4,7 +4,7 @@ import { ArrowRight, MessageCircle, Phone } from 'lucide-react';
 import { config } from '../../config';
 import { cx } from '../../lib/cx';
 
-type Variant = 'primary' | 'outline' | 'light' | 'ghostLight' | 'teal';
+type Variant = 'primary' | 'outline' | 'light' | 'ghostLight' | 'teal' | 'whatsapp';
 
 const base =
   'inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold transition duration-200 ease-brand hover:-translate-y-0.5 active:translate-y-0 disabled:pointer-events-none disabled:opacity-60';
@@ -13,6 +13,7 @@ const variants: Record<Variant, string> = {
   primary: 'btn-gold',
   teal: 'btn-gold',
   outline: 'btn-gold-outline',
+  whatsapp: 'btn-whatsapp',
   light: 'bg-white text-navy-900 shadow-soft hover:shadow-card',
   ghostLight: 'border border-white/35 text-white hover:border-white hover:bg-white/10',
 };
@@ -114,7 +115,7 @@ export function WhatsAppLink({
   children,
   text,
   className,
-  variant = 'outline',
+  variant = 'whatsapp',
 }: {
   children: ReactNode;
   text?: string;
