@@ -1,4 +1,4 @@
-import { Mail, Phone } from 'lucide-react';
+import { Mail, MessageCircle, Phone } from 'lucide-react';
 import { config } from '../../config';
 import { lines, site } from '../../content/site';
 import type { ProjectChoice } from '../../lib/lead';
@@ -49,6 +49,23 @@ export function VisitSection({
                 </span>
                 <span>
                   <span className="block text-sm text-ink-500">{c.phoneLabel}</span>
+                  <span className="block font-sans text-2xl font-bold tracking-tight text-navy-950 sm:text-[28px]">
+                    {config.phone.display}
+                  </span>
+                </span>
+              </a>
+              <a
+                href={config.whatsapp.href(c.whatsappText)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 rounded-2xl p-1 pr-4 transition hover:bg-navy-100"
+                data-track="visit"
+              >
+                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-whatsapp text-white">
+                  <MessageCircle aria-hidden className="h-6 w-6" strokeWidth={1.75} />
+                </span>
+                <span>
+                  <span className="block text-sm text-ink-500">{c.whatsappLabel}</span>
                   <span className="block font-sans text-2xl font-bold tracking-tight text-navy-950 sm:text-[28px]">
                     {config.phone.display}
                   </span>
