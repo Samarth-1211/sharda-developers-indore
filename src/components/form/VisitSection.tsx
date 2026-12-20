@@ -61,7 +61,7 @@ export function VisitSection({
                 className="group flex items-center gap-4 rounded-2xl p-1 pr-4 transition hover:bg-navy-100"
                 data-track="visit"
               >
-                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-whatsapp text-white">
+                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#25D366] text-white">
                   <MessageCircle aria-hidden className="h-6 w-6" strokeWidth={1.75} />
                 </span>
                 <span>
